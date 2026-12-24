@@ -49,7 +49,8 @@ def render_footer(data: dict) -> None:
             contact = (f'<a class="ft-ext" href="mailto:{_e(email)}">{_e(email)}</a>' if email
                        else '<span class="ft-muted">Use the contact form to reach the team.</span>')
             st.markdown(
-                f'<div class="ft-brand">{logo_img}<span>TEDx ICAR&#8209;NAARM</span></div>'
+                f'<div class="ft-brand">{logo_img}<span class="bm-line"><span class="bm-ted">TED<sup>x</sup></span>'
+                '<span class="bm-name">ICAR&#8209;NAARM</span></span></div>'
                 '<p class="ft-about">An independently organised TEDx event at ICAR-NAARM, Hyderabad, '
                 "bringing together ideas worth spreading.</p>"
                 f'<p class="ft-muted">{_e(site.get("address") or inst.get("city", ""))}</p>'

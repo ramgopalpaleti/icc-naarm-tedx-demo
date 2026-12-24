@@ -318,14 +318,23 @@ button[data-testid="stSidebarCollapseButton"],
    Built by components/navbar.py from keyed Streamlit containers.
    Desktop (>1024px): logo left, links right, red CTA.
    Tablet/mobile (<=1024px): links and CTA hide, the Menu popover shows. */
+/* Full width, flush with the top of the window */
+[data-testid="stMainBlockContainer"], .block-container { padding-top: 0 !important; }
+[data-testid="stMain"] > div:first-child { padding-top: 0 !important; }
 .st-key-tedx_header {
   position: sticky; top: 0; z-index: 1000;
-  background: var(--tedx-white);
+  width: 100vw !important; max-width: 100vw;
+  margin: 0 calc(50% - 50vw) var(--sp-6) !important;
+  padding: var(--sp-3) max(var(--gutter), calc(50vw - 600px)) !important;
+  background: rgba(255,255,255,.97);
+  backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--c-border);
-  box-shadow: 0 1px 0 rgba(17,17,17,.02), 0 6px 18px rgba(17,17,17,.04);
-  margin: 0 calc(var(--gutter) * -1) var(--sp-6);
-  padding: var(--sp-3) var(--gutter);
-  min-height: 72px;
+  box-shadow: 0 6px 18px rgba(17,17,17,.05);
+  min-height: 80px;
+}
+/* Thin TEDx-red line along the very top edge */
+.st-key-tedx_header::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--tedx-red);
 }
 .st-key-tedx_header [data-testid="stPageLink"] a,
 [class*="st-key-navm_"] [data-testid="stPageLink"] a,
@@ -339,20 +348,42 @@ button[data-testid="stSidebarCollapseButton"],
 }
 .st-key-tedx_header [data-testid="stPageLink"] svg { display: none !important; }
 
-/* Brand */
-.tedx-brand-logo {
-  display: block; width: 40px; height: 40px; border-radius: 50%;
-  object-fit: contain; background: var(--tedx-white);
-  border: 1px solid var(--c-border); padding: 2px;
+/* Brand: [college logo] | TEDx ICAR-NAARM (TEDx red, event name black, the TEDx naming style)
+   The block is one link: the real st.page_link is stretched invisibly over the wordmark. */
+.st-key-tedx_brand { position: relative; gap: 0 !important; }
+.brand-mark { display: flex; align-items: center; gap: 0; white-space: nowrap; }
+.bm-logo {
+  display: block; width: 48px; height: 48px; border-radius: 50%; object-fit: contain;
+  background: var(--tedx-white); padding: 1px; box-shadow: 0 0 0 1px var(--c-border);
+}
+.bm-rule { width: 1px; height: 36px; margin: 0 var(--sp-4); background: var(--tedx-grey-200); }
+.bm-text { display: flex; flex-direction: column; justify-content: center; line-height: 1; }
+.bm-line { display: flex; align-items: baseline; gap: 6px; }
+.bm-ted {
+  font: 900 1.5rem/1 'Inter', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -0.045em;
+  color: var(--tedx-red);
+}
+.bm-ted sup { font-size: .62em; font-weight: 800; letter-spacing: 0; vertical-align: .62em; margin-left: 1px; }
+.bm-name {
+  font: 300 1.5rem/1 'Inter', 'Helvetica Neue', Arial, sans-serif; letter-spacing: -0.02em;
+  color: var(--tedx-black);
+}
+.bm-sub {
+  margin-top: 6px; font: 600 .625rem/1.2 var(--font-body); letter-spacing: .14em;
+  text-transform: uppercase; color: var(--tedx-grey-500);
+}
+.st-key-tedx_brand [data-testid="stElementContainer"]:has([data-testid="stPageLink"]) {
+  position: absolute !important; inset: 0; margin: 0 !important; z-index: 2;
+}
+.st-key-tedx_brand [data-testid="stPageLink"], .st-key-tedx_brand [data-testid="stPageLink"] a {
+  width: 100% !important; height: 100% !important;
 }
 .st-key-tedx_brand [data-testid="stPageLink"] a {
-  padding: 0 !important; color: var(--tedx-black) !important;
+  display: block !important; padding: 0 !important; background: transparent !important;
+  color: transparent !important; font-size: 0 !important; border-radius: var(--radius) !important;
 }
-.st-key-tedx_brand [data-testid="stPageLink"] a * {
-  font-family: var(--font-display) !important; font-weight: var(--fw-black) !important;
-  font-size: 1.0625rem !important; letter-spacing: -0.01em;
-}
-.st-key-tedx_brand [data-testid="stPageLink"] a:hover { background: transparent !important; }
+.st-key-tedx_brand [data-testid="stPageLink"] a * { opacity: 0 !important; }
+.st-key-tedx_brand:hover .bm-name { color: var(--tedx-grey-700); }
 
 /* Desktop links: grey text, red underline grows on hover and on the active page */
 .st-key-tedx_links [data-testid="stPageLink"] a {
@@ -412,11 +443,15 @@ button[data-testid="stSidebarCollapseButton"],
 @media (max-width: 1024px) {
   .st-key-tedx_links, .st-key-tedx_cta { display: none !important; }
   .st-key-tedx_burger { display: block !important; }
-  .st-key-tedx_header { min-height: 60px; padding: var(--sp-2) var(--gutter); }
+  .st-key-tedx_header { min-height: 64px; padding-top: var(--sp-2) !important; padding-bottom: var(--sp-2) !important; }
+  .bm-sub { display: none; }
+  .bm-logo { width: 40px; height: 40px; }
+  .bm-rule { height: 30px; }
 }
 @media (max-width: 425px) {
-  .tedx-brand-logo { width: 32px; height: 32px; }
-  .st-key-tedx_brand [data-testid="stPageLink"] a * { font-size: 0.9375rem !important; }
+  .bm-logo { width: 34px; height: 34px; }
+  .bm-rule { margin: 0 var(--sp-2); }
+  .bm-ted, .bm-name { font-size: 1.125rem; }
 }
 
 /* ── 9d. Page-link buttons ───────────────────────────────────────────
@@ -467,6 +502,8 @@ button[data-testid="stSidebarCollapseButton"],
 }
 .st-key-site_footer p { color: rgba(255,255,255,.62); font-size: var(--fs-small); line-height: 1.6; margin: 0 0 var(--sp-3); }
 .ft-brand { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); font: var(--fw-black) 1.125rem/1 var(--font-display); color: var(--tedx-white); }
+.ft-brand .bm-ted, .ft-brand .bm-name { font-size: 1.375rem; }
+.ft-brand .bm-name { color: var(--tedx-white); }
 .ft-logo { width: 40px; height: 40px; border-radius: 50%; background: var(--tedx-white); padding: 2px; object-fit: contain; }
 .st-key-site_footer .ft-about { max-width: 34ch; }
 .st-key-site_footer .ft-muted { color: rgba(255,255,255,.45); }

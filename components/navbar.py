@@ -62,14 +62,20 @@ def render_navbar(active: str = "Home") -> None:
 
     with st.container(key="tedx_header", horizontal=True, horizontal_alignment="distribute",
                       vertical_alignment="center", gap="medium"):
-        # Brand: logo + name, both go Home
-        with st.container(key="tedx_brand", horizontal=True, vertical_alignment="center",
-                          gap="small", width="content"):
-            if logo:
-                st.markdown(
-                    f'<img class="tedx-brand-logo" src="{logo}" alt="TEDx ICAR-NAARM logo">',
-                    unsafe_allow_html=True,
-                )
+        # Brand: college logo | TEDx wordmark. The whole block is one real link to Home:
+        # the wordmark is drawn in HTML and the st.page_link sits invisibly on top of it.
+        with st.container(key="tedx_brand", width="content"):
+            logo_img = (f'<img class="bm-logo" src="{logo}" alt="ICAR-NAARM logo">'
+                        '<span class="bm-rule" aria-hidden="true"></span>') if logo else ""
+            st.markdown(
+                f'<div class="brand-mark">{logo_img}'
+                '<span class="bm-text">'
+                '<span class="bm-line"><span class="bm-ted">TED<sup>x</sup></span>'
+                '<span class="bm-name">ICAR-NAARM</span></span>'
+                '<span class="bm-sub">National Academy of Agricultural Research Management</span>'
+                "</span></div>",
+                unsafe_allow_html=True,
+            )
             st.page_link("app.py", label="TEDx ICAR-NAARM")
 
         # Right side: desktop links, CTA, mobile menu
