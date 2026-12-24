@@ -1,0 +1,43 @@
+{
+  "id": "02",
+  "number": "02",
+  "status": "upcoming | past",
+  "title": "TEDx ICAR-NAARM — Edition 02",
+  "theme": "",
+  "year": "",
+  "date": "",
+  "venue": "",
+  "description": "",
+  "registration_url": "",
+  "registration_note": "",
+  "cover": "assets/images/events/edition02.jpg",
+  "speakers": [
+    {
+      "name": "",
+      "designation": "",
+      "organisation": "",
+      "bio": "",
+      "topic": "",
+      "image": "assets/images/speakers/name.jpg",
+      "talk_url": ""
+    }
+  ],
+  "schedule": [
+    {
+      "time": "",
+      "item": ""
+    }
+  ],
+  "photos": [
+    {
+      "image": "assets/images/events/edition02/photo1.jpg",
+      "caption": ""
+    }
+  ],
+  "videos": [
+    {
+      "title": "",
+      "url": "https://www.youtube.com/watch?v=..."
+    }
+  ]
+}

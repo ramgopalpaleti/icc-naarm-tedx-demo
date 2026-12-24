@@ -92,10 +92,14 @@ def load_css(name: str) -> bool:
     return bool(css)
 
 
-def page_button(label: str, page: str, key: str, kind: str = "p") -> None:
+def page_button(label: str, page: str, key: str, kind: str = "p",
+                query_params: dict | None = None) -> None:
     """A real st.page_link styled as a button. kind: p | s | l | g."""
     with st.container(key=f"btn{kind}_{key}", width="content"):
-        st.page_link(page, label=label)
+        if query_params:
+            st.page_link(page, label=label, query_params=query_params)
+        else:
+            st.page_link(page, label=label)
 
 
 def show(fragment: str) -> None:

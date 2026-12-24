@@ -96,3 +96,16 @@ Python helpers live in `components/ui.py`.
 | States | hover on buttons, cards, links; red `:focus-visible` outline; reduced motion |
 
 Check it: `python tests/test_design_system.py`
+
+## Adding an edition
+
+Edition data lives in `content/editions.json`, apart from permanent content in `data.json`.
+
+1. Copy the block in `content/EDITION_TEMPLATE.json` into the `editions` list.
+2. Give it a new `id` / `number` (for example `"02"`).
+3. Set `status`: `upcoming` for the next event, `past` once it has happened.
+4. Fill only confirmed details. Empty fields show "To be announced".
+5. Put the cover at the `cover` path, for example `assets/images/events/edition02.jpg`.
+
+The newest non-past edition is shown first on Home and Events. Past editions appear
+in the archive, each with its own page at `/Events?edition=<id>`.

@@ -33,44 +33,6 @@
     "url": "https://www.naarm.org.in/",
     "blurb": "The national academy of the Indian Council of Agricultural Research, dedicated to strengthening agricultural research management, leadership and policy across India. TEDx ICAR-NAARM grows out of this environment of research, learning and innovation."
   },
-  "edition": {
-    "number": "01",
-    "poster": "assets/images/events/edition01.jpg",
-    "theme": "Ideas That Grow",
-    "year": "2027",
-    "date": "To be announced",
-    "venue": "ICAR-NAARM Campus, Hyderabad",
-    "description": "Our first edition brings together voices from science, farming, policy and design to ask what meaningful change looks like when it starts from the ground up.",
-    "registration_url": "",
-    "schedule": [
-      {
-        "time": "09:00",
-        "item": "Doors open and registration"
-      },
-      {
-        "time": "10:00",
-        "item": "Opening remarks and intro to TEDx"
-      },
-      {
-        "time": "10:30",
-        "item": "Session 1: Speaker talks"
-      },
-      {
-        "time": "11:45",
-        "item": "Break and community interactions"
-      },
-      {
-        "time": "12:15",
-        "item": "Session 2: Speaker talks"
-      },
-      {
-        "time": "13:30",
-        "item": "Closing and group photo"
-      }
-    ],
-    "speakers": []
-  },
-  "past_editions": [],
   "team": [
     {
       "group": "Organising Committee",
@@ -246,5 +208,32 @@
       "value": "∞"
     }
   ],
-  "disclaimer": "This independent TEDx event is operated under license from TED."
+  "disclaimer": "This independent TEDx event is operated under license from TED.",
+  "about": {
+    "ted": {
+      "history": "TED began in 1984 as a conference where Technology, Entertainment and Design came together. It has since grown into a global nonprofit devoted to sharing ideas, mostly as short, powerful talks on almost every subject.",
+      "mission": "TED's mission is to discover and spread ideas that spark imagination, embrace possibility and catalyse impact. Since 2006, TED Talks have been shared freely online so anyone, anywhere can learn from them.",
+      "ideas": "Ideas Worth Spreading is TED's promise: that a well-told idea can change attitudes, lives and, ultimately, the world.",
+      "image": "assets/images/about/ted.jpg",
+      "link": "https://www.ted.com/about"
+    },
+    "tedx": {
+      "programme": "TEDx was created in 2009 in the spirit of TED's mission. It is a programme of local, self-organised events that bring people together to share a TED-like experience.",
+      "communities": "At a TEDx event, live speakers and TED Talk videos combine to spark deep discussion and connection. Each event is planned and run independently by its community, under a free licence from TED.",
+      "points": [
+        "Independently organised by local teams",
+        "Live talks alongside TED Talk videos",
+        "Non-commercial, community-first events"
+      ],
+      "image": "assets/images/about/tedx.jpg",
+      "link": "https://www.ted.com/tedx"
+    },
+    "local": {
+      "intro": "TEDx ICAR-NAARM is envisioned as a platform for bringing together diverse voices, experiences and perspectives. Rooted in an environment of learning, research and innovation, the platform seeks to encourage conversations that extend beyond conventional boundaries.",
+      "context": "ICAR-NAARM was established by the Indian Council of Agricultural Research in 1976 in Hyderabad. It builds capacity in research management, leadership and policy for India's national agricultural research and education system.",
+      "vision": "A campus where ideas from agriculture, science and society meet each other, and travel further than any one discipline could take them.",
+      "mission": "Bring diverse voices to one stage, curate talks that challenge and inform, and connect the ICAR-NAARM community with the global TEDx conversation.",
+      "image": "assets/images/about/campus.jpg"
+    }
+  }
 }

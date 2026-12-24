@@ -1,0 +1,22 @@
+{
+  "editions": [
+    {
+      "id": "01",
+      "number": "01",
+      "status": "upcoming",
+      "title": "TEDx ICAR-NAARM — Edition 01",
+      "theme": "",
+      "year": "",
+      "date": "",
+      "venue": "ICAR-NAARM Campus, Hyderabad",
+      "description": "",
+      "registration_url": "",
+      "registration_note": "Registration details will be announced here.",
+      "cover": "assets/images/events/edition01.jpg",
+      "speakers": [],
+      "schedule": [],
+      "photos": [],
+      "videos": []
+    }
+  ]
+}

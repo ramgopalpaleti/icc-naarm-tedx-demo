@@ -30,7 +30,7 @@ SUBMISSIONS_PATH = os.path.join(BASE, "submissions.json")
 
 # ── Schema version: bump this when data.json structure changes ───────────────
 # Doing so busts @st.cache_data so the new schema is validated on the next run.
-_SCHEMA_VERSION = "v6"
+_SCHEMA_VERSION = "v7"
 
 # ── Defaults: every key a page might access ──────────────────────────────────
 _STATS_DEFAULT: list[dict] = [
@@ -91,6 +91,7 @@ _TOP_DEFAULTS: dict = {
     "about_tedx":    "",
     "about_local":   "",
     "objectives":    [],
+    "about":         {},
     "disclaimer":    "This TEDx event is operated under license from TED.",
 }
 
@@ -211,6 +212,61 @@ def _validate_top(raw: dict) -> dict:
     return raw
 
 
+# ── Editions (content/editions.json) ──────────────────────────────────────────
+EDITIONS_PATH = os.path.join(BASE, "content", "editions.json")
+_EDITION_FIELDS = {
+    "id": "", "number": "", "status": "upcoming", "title": "", "theme": "", "year": "",
+    "date": "", "venue": "", "description": "", "registration_url": "", "registration_note": "",
+    "cover": "", "speakers": [], "schedule": [], "photos": [], "videos": [],
+}
+
+
+@st.cache_data(show_spinner=False)
+def _load_editions_raw(schema_version: str) -> list:  # noqa: ARG001
+    try:
+        with open(EDITIONS_PATH, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+    except OSError:
+        log.info("content/editions.json not found")
+        return []
+    except json.JSONDecodeError as exc:
+        log.error("content/editions.json is not valid JSON: %s", exc)
+        return []
+    items = raw.get("editions") if isinstance(raw, dict) else raw
+    return items if isinstance(items, list) else []
+
+
+def _clean_edition(ed: dict, idx: int) -> dict | None:
+    if not isinstance(ed, dict):
+        log.warning("editions[%d] is not an object — skipped", idx)
+        return None
+    for k, v in _EDITION_FIELDS.items():
+        if not isinstance(ed.get(k), type(v)):
+            ed[k] = copy.deepcopy(v)
+    ed["number"] = ed["number"] or ed["id"] or f"{idx + 1:02d}"
+    ed["id"] = ed["id"] or ed["number"]
+    ed["status"] = ed["status"].lower() if ed["status"].lower() in {"upcoming", "current", "past"} else "upcoming"
+    ed["title"] = ed["title"] or f"TEDx ICAR-NAARM — Edition {ed['number']}"
+    ed["poster"] = ed["cover"]  # older pages read `poster`
+    ed["speakers"] = [_validate_speaker(s, i) for i, s in enumerate(ed["speakers"]) if isinstance(s, dict)]
+    for s in ed["speakers"]:
+        s.setdefault("organisation", "")
+    ed["schedule"] = [r for r in ed["schedule"] if isinstance(r, dict) and r.get("item")]
+    ed["photos"] = [p for p in ed["photos"] if isinstance(p, dict) and p.get("image")]
+    ed["videos"] = [v for v in ed["videos"] if isinstance(v, dict) and v.get("url")]
+    return ed
+
+
+def load_editions() -> list[dict]:
+    """All editions, validated, newest number first. Deep-copied per call."""
+    raw = copy.deepcopy(_load_editions_raw(_SCHEMA_VERSION))
+    clean = [c for i, item in enumerate(raw) if (c := _clean_edition(item, i))]
+    ids = [e["id"] for e in clean]
+    if len(ids) != len(set(ids)):
+        log.warning("duplicate edition ids in editions.json: %s", ids)
+    return sorted(clean, key=lambda e: e["number"], reverse=True)
+
+
 # ── Cached loader ─────────────────────────────────────────────────────────────
 
 @st.cache_data(show_spinner=False)
@@ -250,12 +306,20 @@ def load_data() -> dict:
     # Stats — explicit item-level check (this was the original KeyError source)
     _validate_stats(data)
 
-    # Edition
-    if "edition" in data and isinstance(data["edition"], dict):
+    # Editions live in content/editions.json, apart from permanent content.
+    editions = load_editions()
+    if editions:
+        current = next((e for e in editions if e["status"] != "past"), editions[0])
+        data["editions"] = editions
+        data["edition"] = current
+        data["past_editions"] = [e for e in editions if e["status"] == "past" and e is not current]
+    elif isinstance(data.get("edition"), dict):  # older data.json layout
         data["edition"] = _validate_edition(data["edition"])
+        data["editions"] = [data["edition"]]
     else:
-        log.warning("data.json missing 'edition' — using default")
+        log.warning("no edition data found — using default")
         data["edition"] = copy.deepcopy(_EDITION_DEFAULT)
+        data["editions"] = [data["edition"]]
 
     # Item-level checks for socials, explore, gallery, team, past editions
     _validate_lists(data)
