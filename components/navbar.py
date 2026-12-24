@@ -1,4 +1,4 @@
-"""Sticky top nav bar — visual shell in HTML, links via st.page_link (same-app navigation)."""
+"""Sticky top nav bar — visual shell in HTML, links via st.page_link (same-app, same tab)."""
 import streamlit as st
 
 from utils.assets import logo_src
@@ -16,7 +16,7 @@ _PAGES = [
 
 _NAV_CSS = """
 <style>
-/* Nav shell */
+/* ── Sticky nav bar shell ───────────────────────────────────────── */
 .tedx-nav-shell {
   position: sticky; top: 0; z-index: 999;
   background: rgba(17,17,17,.97);
@@ -35,58 +35,64 @@ _NAV_CSS = """
   display: flex; align-items: center; gap: 10px; white-space: nowrap;
 }
 .nav-logo-txt img {
-  width: 34px; height: 34px; border-radius: 50%;
+  width: 36px; height: 36px; border-radius: 50%;
   background: #fff; padding: 2px; object-fit: contain;
 }
-/* Hide the native page-link labels — keep only the click area */
-.nav-link-row {
-  display: flex; align-items: center; gap: 0;
+
+/* ── Nav links row ──────────────────────────────────────────────── */
+/* Reset the column gap so links pack tightly */
+.nav-links-row [data-testid="stHorizontalBlock"] {
+  gap: 0 !important;
+  align-items: center !important;
 }
-.nav-link-row a[data-testid="stPageLink-NavLink"] {
-  display: none !important;
+/* Strip Streamlit's default page-link padding and color */
+.nav-links-row [data-testid="stPageLink"] {
+  padding: 0 !important;
+  margin: 0 !important;
 }
-/* Style Streamlit's stPageLink as inline nav items */
-div[data-testid="stPageLink"] > a {
+.nav-links-row [data-testid="stPageLink"] > a {
+  /* Reset blue link color */
   color: rgba(255,255,255,.75) !important;
-  font-size: 14px !important; font-weight: 500 !important;
-  padding: 8px 12px !important; border-radius: 8px !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  white-space: nowrap !important;
+  padding: 8px 10px !important;
+  border-radius: 8px !important;
   text-decoration: none !important;
-  transition: color .2s, background .2s;
+  display: inline-block !important;
+  transition: color .2s ease, background .2s ease !important;
+  line-height: 1 !important;
 }
-div[data-testid="stPageLink"] > a:hover {
+.nav-links-row [data-testid="stPageLink"] > a:hover {
   color: #fff !important;
   background: rgba(255,255,255,.08) !important;
 }
-div[data-testid="stPageLink"]:last-child > a {
-  background: #E62B1E !important; color: #fff !important;
-  border-radius: 999px !important; font-weight: 700 !important;
-  font-size: 13px !important; padding: 9px 20px !important;
+/* Last item (Contact) = red CTA pill */
+.nav-links-row [data-testid="stPageLink"]:last-child > a {
+  background: #E62B1E !important;
+  color: #fff !important;
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  padding: 8px 18px !important;
+  letter-spacing: .3px !important;
 }
-div[data-testid="stPageLink"]:last-child > a:hover {
+.nav-links-row [data-testid="stPageLink"]:last-child > a:hover {
   background: #B91F19 !important;
 }
-/* Row that holds the page-link buttons sits flush under the HTML shell */
-.nav-links-container {
-  display: flex; flex-direction: row; align-items: center;
-  gap: 0; flex-wrap: nowrap;
-  margin: -8px -24px 24px -24px;
-  padding: 0 32px;
+/* Strip the icon Streamlit adds before page link labels */
+.nav-links-row [data-testid="stPageLink"] svg {
+  display: none !important;
+}
+/* The whole nav-links row sits on a dark background, flush with the shell */
+.nav-links-row {
   background: rgba(17,17,17,.97);
+  margin: -2px -24px 24px -24px !important;
+  padding: 10px 32px;
   border-bottom: 1px solid rgba(255,255,255,.08);
-}
-.nav-links-container div[data-testid="stPageLink"] {
-  flex: 0 0 auto;
-}
-/* Merge shell + links into one visual bar on desktop */
-@media (min-width: 769px) {
-  .tedx-nav-shell { margin-bottom: 0 !important; border-bottom: none !important; }
-  .nav-links-container {
-    margin-top: -4px;
-    padding-top: 0; padding-bottom: 0;
-    height: 64px; display: flex; align-items: center;
-    border-bottom: 1px solid rgba(255,255,255,.08);
-    background: rgba(17,17,17,.97);
-  }
+  display: flex;
+  align-items: center;
 }
 </style>
 """
@@ -99,7 +105,8 @@ def render_navbar(active: str = "Home") -> None:
         if logo
         else '<span style="color:#E62B1E;font-size:20px;">&#x25CF;</span>'
     )
-    # Visual shell (logo + background)
+
+    # Dark shell with logo
     st.markdown(
         f'{_NAV_CSS}'
         f'<div class="tedx-nav-shell">'
@@ -107,14 +114,21 @@ def render_navbar(active: str = "Home") -> None:
         f'</div>',
         unsafe_allow_html=True,
     )
-    # Actual navigation links — these route inside the app, same tab
-    # Guard against AppTest standalone mode where page registry is unavailable
+
+    # Nav links as st.page_link in a tight single row
+    st.markdown('<div class="nav-links-row">', unsafe_allow_html=True)
     try:
-        cols = st.columns(len(_PAGES))
+        cols = st.columns([1, 1, 1, 1, 1, 1, 1, 1.4])
         for col, (name, page_file) in zip(cols, _PAGES):
             with col:
                 st.page_link(page_file, label=name)
     except Exception:
-        # Fallback: render plain text links (AppTest or missing page registry)
-        links = " &nbsp;|&nbsp; ".join(f'<a href="/{n.replace(" ","_")}" style="color:#ccc;text-decoration:none;">{n}</a>' for n, _ in _PAGES)
-        st.markdown(f'<div style="padding:8px 32px;background:#111;border-bottom:1px solid #2a2a2a;">{links}</div>', unsafe_allow_html=True)
+        # Fallback for AppTest or missing page registry
+        links_html = " ".join(
+            f'<a href="/{n.replace(" ","_")}" '
+            f'style="color:rgba(255,255,255,.75);font-size:13px;font-weight:500;'
+            f'padding:8px 10px;border-radius:8px;text-decoration:none;">{n}</a>'
+            for n, _ in _PAGES
+        )
+        st.markdown(links_html, unsafe_allow_html=True)
+    st.markdown('</div>', unsafe_allow_html=True)
