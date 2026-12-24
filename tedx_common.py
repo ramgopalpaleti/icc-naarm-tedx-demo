@@ -146,10 +146,39 @@ div[data-testid="stForm"] { border: 1px solid #e6e6ec; border-radius: 16px; padd
 CSS = _CSS_TEMPLATE.replace("__RED__", RED).replace("__INK__", INK)
 
 
+_DEFAULTS = {
+    "stats": [
+        {"label": "Speakers", "value": "03"},
+        {"label": "Edition", "value": "01"},
+        {"label": "Talk Hours", "value": "4"},
+        {"label": "Campus Est.", "value": "1976"},
+        {"label": "Ideas", "value": "\u221e"},
+    ],
+    "past_editions": [],
+    "institution": {
+        "full_name": "ICAR - National Academy of Agricultural Research Management",
+        "short_name": "ICAR-NAARM",
+        "city": "Rajendranagar, Hyderabad, Telangana",
+        "established": "1976",
+        "url": "https://www.naarm.org.in/",
+        "blurb": (
+            "The national academy of the Indian Council of Agricultural Research, "
+            "dedicated to strengthening agricultural research management, leadership "
+            "and policy across India. TEDx ICAR-NAARM grows out of this environment "
+            "of research, learning and innovation."
+        ),
+    },
+}
+
+
 @st.cache_data
 def load_data():
     with open(DATA_PATH, "r", encoding="utf-8") as f:
-        return json.load(f)
+        raw = json.load(f)
+    # Merge top-level defaults so new keys never KeyError on an old deploy
+    for k, v in _DEFAULTS.items():
+        raw.setdefault(k, v)
+    return raw
 
 
 def _img_src(image):

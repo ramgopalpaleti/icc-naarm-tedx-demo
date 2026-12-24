@@ -19,7 +19,7 @@ hero(
 
 ticker([edition["theme"], "Ideas Worth Spreading", "ICAR-NAARM, Hyderabad", site["name"]])
 
-stat_row([(s["label"], s["value"]) for s in data["stats"]])
+stat_row([(s["label"], s["value"]) for s in data.get("stats", [])])
 
 # Section 2: About the platform
 section_title("About the Platform")
