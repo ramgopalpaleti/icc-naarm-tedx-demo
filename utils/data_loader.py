@@ -7,7 +7,6 @@ Design decisions:
   result is never returned to a caller without being checked first.
 - All errors are logged to stderr (visible in Streamlit Cloud's log viewer) AND
   surfaced to the user via st.warning/st.error only where truly user-facing.
-- save_submission() logs the outcome regardless of success or failure.
 """
 import copy
 import json
@@ -26,11 +25,10 @@ log = logging.getLogger("tedx.data_loader")
 # ── Paths ────────────────────────────────────────────────────────────────────
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_PATH = os.path.join(BASE, "data.json")
-SUBMISSIONS_PATH = os.path.join(BASE, "submissions.json")
 
 # ── Schema version: bump this when data.json structure changes ───────────────
 # Doing so busts @st.cache_data so the new schema is validated on the next run.
-_SCHEMA_VERSION = "v7"
+_SCHEMA_VERSION = "v8"
 
 # ── Defaults: every key a page might access ──────────────────────────────────
 _STATS_DEFAULT: list[dict] = [
@@ -68,9 +66,9 @@ _SITE_DEFAULT: dict = {
 
 _EDITION_DEFAULT: dict = {
     "number":           "01",
-    "theme":            "Ideas Worth Spreading",
-    "year":             "2027",
-    "date":             "To be announced",
+    "theme":            "",
+    "year":             "",
+    "date":             "",
     "venue":            "ICAR-NAARM Campus, Hyderabad",
     "description":      "",
     "poster":           "",
@@ -314,52 +312,20 @@ def load_data() -> dict:
         data["editions"] = editions
         data["edition"] = current
         data["past_editions"] = [e for e in editions if e["status"] == "past" and e is not current]
-    elif isinstance(data.get("edition"), dict):  # older data.json layout
-        data["edition"] = _validate_edition(data["edition"])
-        data["editions"] = [data["edition"]]
     else:
-        log.warning("no edition data found — using default")
-        data["edition"] = copy.deepcopy(_EDITION_DEFAULT)
+        if isinstance(data.get("edition"), dict):  # older data.json layout
+            base = {**copy.deepcopy(_EDITION_DEFAULT), **data["edition"]}
+        else:
+            log.warning("no edition data found — using an empty upcoming edition")
+            base = copy.deepcopy(_EDITION_DEFAULT)
+        if base.get("poster") and not base.get("cover"):
+            base["cover"] = base["poster"]
+        # Same cleaning as editions.json, so pages always get id/status/etc.
+        data["edition"] = _clean_edition(base, 0)
         data["editions"] = [data["edition"]]
+        data["past_editions"] = []
 
     # Item-level checks for socials, explore, gallery, team, past editions
     _validate_lists(data)
 
     return data
-
-
-# ── Form submission ───────────────────────────────────────────────────────────
-
-def save_submission(kind: str, payload: dict) -> bool:
-    """
-    Append a form submission to submissions.json.
-    Returns True on success, False on failure.
-    Always logs the outcome regardless.
-    On Streamlit Cloud the filesystem is read-only on some plans;
-    we log the failure but do NOT surface a confusing error to the user
-    (the submission is treated as received for demo purposes).
-    """
-    try:
-        items: list = []
-        if os.path.exists(SUBMISSIONS_PATH):
-            with open(SUBMISSIONS_PATH, "r", encoding="utf-8") as f:
-                items = json.load(f)
-        entry = {"kind": kind, **{k: v for k, v in payload.items() if v}}  # strip empty strings
-        items.append(entry)
-        with open(SUBMISSIONS_PATH, "w", encoding="utf-8") as f:
-            json.dump(items, f, indent=2, ensure_ascii=False)
-        log.info("Submission saved: kind=%s total=%d", kind, len(items))
-        return True
-    except OSError as exc:
-        log.warning(
-            "Could not write submission (read-only filesystem on Streamlit Cloud?): %s", exc
-        )
-        return False
-    except (json.JSONDecodeError, ValueError) as exc:
-        log.error("Submission file corrupt, resetting: %s", exc)
-        try:
-            with open(SUBMISSIONS_PATH, "w", encoding="utf-8") as f:
-                json.dump([{"kind": kind, **payload}], f, indent=2)
-        except OSError:
-            pass
-        return False

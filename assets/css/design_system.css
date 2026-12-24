@@ -97,6 +97,15 @@
 /* Breakpoints (reference — CSS vars cannot be used in @media)
    --bp-xl 1440 | --bp-lg 1280 | --bp-md 1024 | --bp-sm 768 | --bp-xs 425 | --bp-xxs 375 */
 
+/* ── 1b. App chrome: hide Streamlit's own bars, set the page frame ── */
+*, *::before, *::after { box-sizing: border-box; }
+#MainMenu, header[data-testid="stHeader"], .stDeployButton,
+div[data-testid="stToolbar"] { display: none !important; }
+.block-container {
+  max-width: var(--container) !important; margin: 0 auto !important;
+  padding: 0 var(--gutter) 0 var(--gutter) !important;
+}
+
 /* ── 2. Base typography ───────────────────────────────────────────── */
 .stApp, .stApp p, .stApp li, .stApp label, .stApp input, .stApp textarea {
   font-family: var(--font-body);
@@ -301,7 +310,7 @@
    The branded top bar is the main navigation, so the default Streamlit
    sidebar (which lists the entry file as "app") is hidden. */
 section[data-testid="stSidebar"],
-div[data-testid="stSidebarCollapsedControl"],
+[data-testid="stExpandSidebarButton"],
 button[data-testid="stSidebarCollapseButton"],
 [data-testid="stSidebarNav"] { display: none !important; }
 
@@ -448,7 +457,8 @@ button[data-testid="stSidebarCollapseButton"],
 }
 
 /* ── 9e. Site footer ─────────────────────────────────────────────── */
-[data-testid="stAppViewContainer"] { overflow-x: clip; }
+/* Full-bleed sections use 100vw; clip (not hidden) stops sideways scroll without breaking the sticky header. */
+.stApp, [data-testid="stAppViewContainer"] { overflow-x: clip; }
 .block-container { padding-bottom: 0 !important; }
 .st-key-site_footer {
   width: 100vw !important; max-width: 100vw;

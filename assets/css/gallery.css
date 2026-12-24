@@ -3,9 +3,9 @@
 /* Filter bar */
 .st-key-sec_gfilters { padding-top: var(--sp-6) !important; padding-bottom: var(--sp-5) !important; border-bottom: 1px solid var(--c-border); gap: var(--sp-3) !important; }
 .g-count { font-size: var(--fs-small); color: var(--tedx-grey-500); margin: 0; }
-.st-key-sec_gfilters [data-testid="stPills"] button { border-radius: var(--radius-pill) !important; font-weight: var(--fw-semi); }
-.st-key-sec_gfilters [data-testid="stPills"] button[kind="pillsActive"],
-.st-key-sec_gfilters [data-testid="stPills"] button[aria-checked="true"] {
+.st-key-sec_gfilters [data-testid="stButtonGroup"] button { border-radius: var(--radius-pill) !important; font-weight: var(--fw-semi); }
+.st-key-sec_gfilters [data-testid="stButtonGroup"] button[kind="pillsActive"],
+.st-key-sec_gfilters [data-testid="stButtonGroup"] button[aria-checked="true"] {
   background: var(--tedx-black) !important; color: var(--tedx-white) !important; border-color: var(--tedx-black) !important;
 }
 

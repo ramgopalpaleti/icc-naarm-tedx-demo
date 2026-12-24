@@ -1,1 +1,4 @@
-streamlit>=1.36,<2.0
+# Tested with Streamlit 1.69.0. The site uses horizontal containers, st.pills,
+# st.segmented_control, st.dialog and page_link query params, so older
+# versions are not supported.
+streamlit>=1.69,<2.0

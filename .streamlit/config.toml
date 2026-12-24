@@ -1,7 +1,18 @@
 [theme]
 base = "light"
-primaryColor = "#E62B1F"
-backgroundColor = "#ffffff"
-secondaryBackgroundColor = "#f7f7f7"
-textColor = "#1a1a1a"
+primaryColor = "#E62B1E"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F5F5F5"
+textColor = "#111111"
 font = "sans serif"
+
+[client]
+# The site has its own header menu; hide Streamlit's page list and toolbar.
+showSidebarNavigation = false
+toolbarMode = "minimal"
+
+[server]
+maxUploadSize = 5
+
+[browser]
+gatherUsageStats = false

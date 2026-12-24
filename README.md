@@ -1,125 +1,181 @@
-# TEDx ICAR-NAARM Website (Streamlit demo)
+# TEDx ICAR-NAARM website
 
-A working demo of the full site structure from the proposal document: Home,
-About, Events, Speakers, Our Team, Gallery, Explore TED and Contact, plus a
-categorised footer and the TEDx independence disclaimer.
+Python + Streamlit site for TEDx ICAR-NAARM, hosted on Streamlit Community Cloud.
+Pages: Home, About, Events, Speakers, Our Team, Gallery, Explore TED, Contact.
 
-## Run locally
-
-1. Install Python 3.10+ from python.org.
-2. From this folder (`tedx_site`) run:
+| Item | Value |
+|---|---|
+| Entry point | `app.py` (do not rename — Streamlit Cloud runs this file) |
+| Pages | `pages/1_About.py` … `pages/7_Contact.py` (thin wrappers around `app_pages/*`) |
+| Python | 3.11 or 3.12 |
+| Dependencies | `streamlit>=1.69,<2.0` only (`requirements.txt`) |
+| Permanent content | `data.json` |
+| Edition content | `content/editions.json` |
+| Styles | `assets/css/design_system.css` + one file per page |
 
 ```
+app.py                 entry point (Home)
+pages/                 Streamlit pages (URL routes /About, /Events, ...)
+app_pages/             page code
+components/            header, footer, design-system helpers, illustrations
+utils/                 data loading/validation, images, form validation, form storage
+content/               editions.json + EDITION_TEMPLATE.json
+assets/css/            stylesheets
+assets/images/         logo, hero, about, events, speakers, team, gallery photos
+docs/                  Google Apps Script receiver for contact forms
+tools/                 optimize_images.py, check_css_hooks.py
+tests/                 test suites (run all before deploying)
+```
+
+---
+
+## 1. Run locally
+
+```
+cd tedx_site
+python -m venv .venv
+.venv\Scripts\activate            # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-The site opens at http://localhost:8501.
+Open http://localhost:8501. Locally, contact forms save to `submissions.json`.
 
-## Deploy free on Streamlit Community Cloud
+Run the tests before every push:
 
-1. Push this whole `tedx_site` folder to a GitHub repository (keep the folder
-   layout exactly as is, including `.streamlit/config.toml`).
-2. Go to https://share.streamlit.io and sign in with GitHub.
-3. Create app -> pick the repo -> main branch -> main file path `app.py`.
-4. Deploy. You get a public demo link like
-   `https://<your-app-name>.streamlit.app`, free, HTTPS included.
+```
+python verify_pages.py
+python tests/test_site.py
+python tests/test_home.py
+python tests/test_navigation.py
+python tests/test_design_system.py
+python tests/test_about_events.py
+python tests/test_people.py
+python tests/test_gallery.py
+python tests/test_contact.py
+python tests/test_explore.py          # add --offline to skip the live link check
+```
 
-Notes for the cloud deploy:
-- No secrets are needed; the app is fully self-contained.
-- Form submissions are written to `submissions.json` for demo purposes only;
-  on Community Cloud they reset on each redeploy. Swap in Formspree or a
-  Google Form link before using them to collect real entries.
+## 2. Deploy on Streamlit Community Cloud
 
-## Posters and photos: where they live
+1. Push to the `main` branch of `ramgopalpaleti/icc-naarm-tedx-demo`.
+2. First time only: on https://share.streamlit.io choose **Create app** → repository
+   `ramgopalpaleti/icc-naarm-tedx-demo`, branch `main`, main file `app.py`.
+   Under **Advanced settings** pick Python 3.12.
+3. Every later push redeploys automatically (about a minute).
+4. Secrets (for contact forms) go in **App → Settings → Secrets** — see section 8.
 
-Keep every image inside the repo, in `assets/`:
+Notes: the Cloud disk is wiped on restart, so never rely on files written at runtime there.
+`.streamlit/config.toml` hides Streamlit's default page list; the site header is the menu.
 
-| Folder | Contents | Naming |
-|---|---|---|
-| `assets/posters/` | Edition posters (portrait) | `edition01.jpg` |
-| `assets/speakers/` | Speaker photos (square) | `firstname-lastname.jpg` |
-| `assets/team/` | Team photos (square) | `firstname-lastname.jpg` |
-| `assets/gallery/` | Event photos (4:3 crop works best) | any name |
+## 3. Update events
 
-Rules: JPEG or WebP, under ~300-500 KB each, web-sized exports (about
-1200 px on the long edge). Reference each file in the matching `image`
-field of `data.json` (for example `assets/posters/edition01.jpg`). Every
-push to GitHub redeploys the site with the new images automatically.
+All edition data lives in `content/editions.json`. Only fill in confirmed details —
+empty fields show "To be announced".
 
-## Hosting details
+1. Copy the block from `content/EDITION_TEMPLATE.json` into the `editions` list.
+2. Set a new `id` and `number` (e.g. `"02"`).
+3. `status`: `upcoming` for the next event, `past` after it happens.
+4. Fill `theme`, `year`, `date`, `venue`, `description`, `registration_url` when confirmed.
+   The **Register Now** button appears only when `registration_url` is set.
+5. Cover image: `assets/images/events/edition02.jpg`, set as `cover`.
+6. Schedule: `"schedule": [{"time": "10:00", "item": "Opening"}]`.
 
-- Platform: Streamlit Community Cloud, free tier.
-- Public link: `https://<app-name>.streamlit.app` (HTTPS included).
-- The repo `ramgopalpaleti/icc-naarm-tedx-demo` is the deploy source;
-  branch `main`, main file `app.py`.
-- Idle apps sleep after a stretch of no visits; opening the link wakes
-  the app in a few seconds. A weekly visit keeps it warm.
-- Community Cloud does not support custom domains. For a branded URL
-  later, buy a domain (about ₹1,000/year) and move the site to Vercel or
-  Netlify as a static export, or point the domain at the new host.
-- Running cost of this setup: ₹0 per month.
+The newest non-past edition is shown on Home and Events. Past editions go to the archive,
+each with its own page at `/Events?edition=<id>`.
 
-## Customise (all content lives in one file)
+## 4. Add speakers
 
-Everything shown on the pages comes from `data.json`:
-- `site`: name, tagline, email, socials, maps query.
-- `edition`: theme, date, venue, schedule, registration URL, speaker list.
-- `team`, `gallery`, `explore`, about texts, objectives, disclaimer.
+Speakers belong to an edition, in `content/editions.json`:
 
-To add a photo, put its URL (or a path inside `assets/`) in the `image`
-field of a speaker, team member or gallery item. Empty `image` renders a
-styled placeholder.
+```json
+"speakers": [
+  {"name": "Full Name", "designation": "Scientist", "organisation": "ICAR-…",
+   "bio": "Two or three lines.", "topic": "Talk title",
+   "image": "assets/images/speakers/full-name.jpg", "talk_url": "https://www.youtube.com/watch?v=…"}
+]
+```
 
-## Branding checklist before publishing
+Portraits: 4:5 (e.g. 1200×1500). Each speaker gets a profile at `/Speakers?speaker=<id>-<name>`.
+**Watch the talk** appears only when `talk_url` is set.
 
-- Use the exact TED-approved licensed event name everywhere.
-- Use the TEDx event logo from the TEDx branding kit, not the TED logo.
-- Keep the TEDx independence disclaimer visible.
-- Verify permitted use of ICAR-NAARM institutional identity.
+## 5. Update team members
 
-## Design system
+In `data.json` → `team`, add people to their category (the 7 categories are fixed in order):
 
-All styling tokens live in `assets/css/design_system.css` and load on every page from `components/boot.py`.
-Python helpers live in `components/ui.py`.
+```json
+{"name": "Full Name", "position": "Convenor", "intro": "One or two lines.",
+ "image": "assets/images/team/full-name.jpg"}
+```
 
-| Area | Classes / helpers |
+Photos: 4:5. A category with no members shows "Team to be announced".
+
+## 6. Add gallery photographs
+
+Two places, both shown in the gallery:
+
+| Where | Example |
 |---|---|
-| Colour tokens | `--tedx-red`, `--tedx-red-dark`, `--tedx-black`, `--tedx-grey-900`, `--tedx-white`, `--tedx-grey-100`, `--tedx-body` |
-| Type | `ds-display`, `ds-h1`..`ds-h4`, `ds-lead`, `ds-body`, `ds-small`, `ds-eyebrow` / `heading()`, `lead()`, `eyebrow()` |
-| Spacing | `--sp-1`..`--sp-10` (4px base), `--section-y` |
-| Buttons | `ds-btn--primary`, `--secondary`, `--ghost` / `button()`, `button_row()` |
-| Cards | `ds-card`, `--flat`, `--inverse`, `--accent` / `card()`, `stat()`, `tag()` |
-| Images | `ds-ratio--1x1/4x3/3x4/16x9/21x9`, `ds-img--mono`, placeholder / `image()` |
-| Sections | `ds-section`, `--alt`, `--inverse`, `ds-motif` / `section()`, `grid()` |
-| Breakpoints | 1280, 1024, 768, 425 |
-| States | hover on buttons, cards, links; red `:focus-visible` outline; reduced motion |
+| `data.json` → `gallery` | `{"image": "assets/images/gallery/stage-01.jpg", "caption": "Opening talk", "category": "On the TEDx Stage", "edition": "01", "size": "wide"}` |
+| `content/editions.json` → an edition's `photos` / `videos` | `{"image": "...", "caption": "...", "category": "Meet the Speakers"}` / `{"title": "Highlights", "url": "https://www.youtube.com/watch?v=…"}` |
 
-Check it: `python tests/test_design_system.py`
+Categories: On the TEDx Stage, Meet the Speakers, Behind the Scenes, Audience and Community,
+Performances and Activities, Event Highlights. `size`: `tall`, `wide` or `square` (optional).
 
-## Adding an edition
+Home page photo slots are listed in `assets/images/README.txt`.
+Only use genuine, approved event photos. Missing files show a marked placeholder.
 
-Edition data lives in `content/editions.json`, apart from permanent content in `data.json`.
+**Optimise photos before committing** (keeps pages fast; files over 1.5 MB are skipped by the site):
 
-1. Copy the block in `content/EDITION_TEMPLATE.json` into the `editions` list.
-2. Give it a new `id` / `number` (for example `"02"`).
-3. Set `status`: `upcoming` for the next event, `past` once it has happened.
-4. Fill only confirmed details. Empty fields show "To be announced".
-5. Put the cover at the `cover` path, for example `assets/images/events/edition02.jpg`.
+```
+python tools/optimize_images.py --dry-run
+python tools/optimize_images.py
+```
 
-The newest non-past edition is shown first on Home and Events. Past editions appear
-in the archive, each with its own page at `/Events?edition=<id>`.
+## 7. Edit permanent content
 
-## Form storage
+`data.json`: site name, welcome text, email, address, social links (`site.socials[].url`,
+left empty until official), About copy (`about.ted`, `about.tedx`, `about.local` incl. vision
+and mission), objectives, Explore TED descriptions, disclaimer.
+
+## 8. Configure contact form storage
 
 The Contact page says "received" only after storage confirms the save.
 
 | Where the app runs | Without secrets | To save for real |
 |---|---|---|
 | Your computer | Saves to `submissions.json` | Nothing needed |
-| Streamlit Community Cloud | Forms say storage is off (the disk is wiped on restart) | Add a webhook in App -> Settings -> Secrets |
+| Streamlit Community Cloud | Forms say storage is off | Add the webhook below |
 
-Free Google Sheet set-up: follow `docs/forms_webhook_apps_script.gs`, then paste the block from
-`.streamlit/secrets.example.toml` into the app's Secrets. Each submission is posted as JSON:
-`{"kind", "submitted_at", "id", "data": {...}}`. With `webhook_expect = "ok"`, any other reply
-(for example "forbidden" on a wrong key) is reported to the visitor as a failed save.
+Free Google Sheet webhook:
+
+1. Create a Google Sheet → Extensions → Apps Script → paste `docs/forms_webhook_apps_script.gs`.
+2. Project Settings → Script properties → add `SHARED_KEY` = a long random string.
+3. Deploy → New deployment → Web app → Execute as **Me**, access **Anyone** → copy the `/exec` URL.
+4. In Streamlit Cloud → App → Settings → Secrets paste (see `.streamlit/secrets.example.toml`):
+
+```toml
+[forms]
+backend = "webhook"
+webhook_url = "https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec?key=YOUR_SHARED_KEY"
+webhook_expect = "ok"
+```
+
+Each form type gets its own tab (speaker, join, collaborate, enquiry). A wrong key makes the
+script reply "forbidden", which the site reports to the visitor as a failed save.
+Never commit `.streamlit/secrets.toml` (it is git-ignored).
+
+## 9. After upgrading Streamlit
+
+```
+python tools/check_css_hooks.py
+```
+
+It confirms every Streamlit element the CSS styles still exists in the new version.
+
+## Branding checklist before publishing
+
+- Use the exact TED-approved licensed event name everywhere.
+- Use the TEDx event logo from the TEDx brand kit for TEDx branding; the ICAR-NAARM logo only with permission.
+- Keep the disclaimer: "This independent TEDx event is operated under license from TED."
+- Confirm vision/mission wording (`data.json` → `about.local`) with the organisers.
