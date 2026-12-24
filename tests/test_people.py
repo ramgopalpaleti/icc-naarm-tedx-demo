@@ -43,7 +43,7 @@ h = html(at)
 check(not at.exception, f"Speakers renders {[str(e.value) for e in at.exception]}")
 check("Meet the Voices <span>Behind the Ideas.</span>" in h, "heading: Meet the Voices Behind the Ideas")
 check(h.count("To be announced") == 3 and "Speaker One" not in h, "3 empty seats, no invented speakers")
-check(("Suggest a Speaker", "Contact", "") in links(at), "Suggest a Speaker -> Contact")
+check(("Suggest a Speaker", "Contact", "form=speaker") in links(at), "Suggest a Speaker -> Contact (speaker form)")
 
 # ── Speakers: with test data ─────────────────────────────────────────────────
 eds = [
@@ -107,7 +107,7 @@ check("Member One" not in h, "no invented team members")
 for c in cats:
     anchor = c.lower().replace(" ", "-")
     check(f'href="#{anchor}"' in h and f'id="{anchor}"' in h, f"quick link jumps to {c}")
-check(("Join Our Team", "Contact", "") in links(at), "Join Our Team -> Contact")
+check(("Join Our Team", "Contact", "form=team") in links(at), "Join Our Team -> Contact (team form)")
 
 # ── Our Team: with test members ──────────────────────────────────────────────
 real_raw = dl._load_raw

@@ -85,6 +85,6 @@ def render() -> None:
         with st.container(key="sec_dark_join"):
             show('<p class="ds-eyebrow">Join us</p><h2 class="ds-h2">Want to help build the next edition?</h2>'
                  '<p class="ds-lead">We welcome volunteers across curation, design, outreach and operations.</p>')
-            page_button("Join Our Team", "pages/7_Contact.py", "team_join", "p")
+            page_button("Join Our Team", "pages/7_Contact.py", "team_join", "p", query_params={"form": "team"})
 
     render_footer(data)

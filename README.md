@@ -109,3 +109,17 @@ Edition data lives in `content/editions.json`, apart from permanent content in `
 
 The newest non-past edition is shown first on Home and Events. Past editions appear
 in the archive, each with its own page at `/Events?edition=<id>`.
+
+## Form storage
+
+The Contact page says "received" only after storage confirms the save.
+
+| Where the app runs | Without secrets | To save for real |
+|---|---|---|
+| Your computer | Saves to `submissions.json` | Nothing needed |
+| Streamlit Community Cloud | Forms say storage is off (the disk is wiped on restart) | Add a webhook in App -> Settings -> Secrets |
+
+Free Google Sheet set-up: follow `docs/forms_webhook_apps_script.gs`, then paste the block from
+`.streamlit/secrets.example.toml` into the app's Secrets. Each submission is posted as JSON:
+`{"kind", "submitted_at", "id", "data": {...}}`. With `webhook_expect = "ok"`, any other reply
+(for example "forbidden" on a wrong key) is reported to the visitor as a failed save.

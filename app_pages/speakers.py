@@ -126,7 +126,7 @@ def render() -> None:
                 show('<p class="ds-eyebrow">Edition 01</p><h2 class="ds-h2">The line-up is being curated</h2>'
                      '<p class="ds-lead">Speakers are announced once they are confirmed. Know someone with an idea worth spreading?</p>')
                 _empty_seats()
-                page_button("Suggest a Speaker", "pages/7_Contact.py", "sp_suggest", "p")
+                page_button("Suggest a Speaker", "pages/7_Contact.py", "sp_suggest", "p", query_params={"form": "speaker"})
             render_footer(data)
             return
 
@@ -153,6 +153,6 @@ def render() -> None:
 
         with st.container(key="sec_alt_nominate"):
             show('<p class="ds-eyebrow">Next edition</p><h2 class="ds-h2">Know a voice we should hear?</h2>')
-            page_button("Suggest a Speaker", "pages/7_Contact.py", "sp_suggest", "p")
+            page_button("Suggest a Speaker", "pages/7_Contact.py", "sp_suggest", "p", query_params={"form": "speaker"})
 
     render_footer(data)

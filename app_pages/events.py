@@ -73,7 +73,7 @@ def _edition_body(ed: dict) -> None:
                     st.link_button("Register Now", reg, type="primary")
                 elif ed["status"] != "past":
                     page_button("Get Notified", "pages/7_Contact.py", f"notify_{sid}", "p")
-                page_button("Suggest a Speaker", "pages/7_Contact.py", f"suggest_{sid}", "s")
+                page_button("Suggest a Speaker", "pages/7_Contact.py", f"suggest_{sid}", "s", query_params={"form": "speaker"})
         with right:
             show(image(ed["cover"], f"Edition {ed['number']} cover", ratio="3x4",
                        placeholder="Edition cover coming soon"))

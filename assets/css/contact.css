@@ -1,0 +1,46 @@
+/* Contact / Get Involved — on top of design_system.css + inner.css. */
+
+.st-key-sec_forms { gap: var(--sp-5) !important; }
+
+/* Area switcher */
+.st-key-sec_forms [data-testid="stButtonGroup"] button {
+  min-height: 48px; padding: 0 var(--sp-5) !important; font-weight: var(--fw-bold) !important;
+  border-radius: 0 !important; border-color: var(--tedx-black) !important; color: var(--tedx-black) !important;
+  background: var(--tedx-white) !important;
+}
+.st-key-sec_forms [data-testid="stButtonGroup"] button[aria-checked="true"],
+.st-key-sec_forms [data-testid="stButtonGroup"] button[kind*="Active"] {
+  background: var(--tedx-black) !important; color: var(--tedx-white) !important;
+}
+.st-key-sec_forms [data-testid="stButtonGroup"] button[aria-checked="true"] p { color: var(--tedx-white) !important; }
+
+/* Panel */
+.st-key-ct_panel {
+  background: var(--tedx-white); border: 1px solid var(--c-border); border-top: 3px solid var(--tedx-red);
+  border-radius: var(--radius); padding: var(--sp-7) var(--sp-7) var(--sp-6) !important; gap: var(--sp-4) !important;
+}
+.st-key-ct_panel .ds-h2 { margin-bottom: var(--sp-2); }
+.st-key-ct_panel div[data-testid="stForm"] { background: transparent !important; border: 0 !important; padding: 0 !important; }
+.st-key-ct_panel div[data-testid="stFormSubmitButton"] button { min-height: 48px; padding: 0 var(--sp-6) !important; }
+.ct-sub { font: var(--fw-bold) var(--fs-eyebrow)/1 var(--font-body) !important; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--tedx-grey-500) !important; margin: var(--sp-4) 0 0 !important; padding-top: var(--sp-4); border-top: 1px solid var(--c-border); }
+.ct-small { font-size: var(--fs-small) !important; color: var(--tedx-grey-500) !important; margin: 0 !important; }
+.ct-muted { color: var(--tedx-grey-500); }
+
+.ct-notice { display: flex; gap: var(--sp-3); align-items: baseline; padding: var(--sp-3) var(--sp-4); background: var(--tedx-grey-100); border-left: 3px solid var(--tedx-red); font-size: var(--fs-small); color: var(--tedx-grey-700); }
+.ct-notice b { font-weight: var(--fw-bold); color: var(--tedx-black); white-space: nowrap; }
+.ct-warn { padding: var(--sp-4) var(--sp-5); border: 1px solid var(--tedx-red); border-radius: var(--radius); background: var(--tedx-white); color: var(--tedx-grey-700); font-size: var(--fs-small); }
+.ct-warn b { color: var(--tedx-red); }
+
+/* General enquiries info list */
+.ct-info { border-top: 1px solid var(--c-border); }
+.ct-info div { padding: var(--sp-4) 0; border-bottom: 1px solid var(--c-border); font-size: var(--fs-small); line-height: 1.7; color: var(--c-text); }
+.ct-info span { display: block; font: var(--fw-bold) var(--fs-eyebrow)/1 var(--font-body); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--tedx-grey-500); margin-bottom: var(--sp-2); }
+.ct-info b { color: var(--tedx-black); font-family: var(--font-display); }
+
+/* Alerts follow the brand */
+.st-key-ct_panel [data-testid="stAlert"] { border-radius: var(--radius) !important; }
+
+@media (max-width: 768px) {
+  .st-key-ct_panel { padding: var(--sp-5) var(--sp-4) !important; }
+  .st-key-sec_forms [data-testid="stButtonGroup"] { flex-wrap: wrap; }
+}

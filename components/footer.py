@@ -73,9 +73,9 @@ def render_footer(data: dict) -> None:
             st.markdown("".join(_ext(l, u) for l, u in TED_LINKS), unsafe_allow_html=True)
         with c4:
             _title("Get Involved")
-            st.page_link("pages/7_Contact.py", label="Suggest a Speaker")
-            st.page_link("pages/7_Contact.py", label="Join Our Team")
-            st.page_link("pages/7_Contact.py", label="Collaborate With Us")
+            st.page_link("pages/7_Contact.py", label="Suggest a Speaker", query_params={"form": "speaker"})
+            st.page_link("pages/7_Contact.py", label="Join Our Team", query_params={"form": "team"})
+            st.page_link("pages/7_Contact.py", label="Collaborate With Us", query_params={"form": "collaborate"})
             _title("Connect")
             links = [_ext(s["label"], s["url"]) for s in socials]
             links.append(_ext("ICAR-NAARM website", inst.get("url") or site.get("institution_url") or "https://www.naarm.org.in/"))

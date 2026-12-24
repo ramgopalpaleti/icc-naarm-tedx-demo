@@ -32,10 +32,10 @@ MOMENT_SLOTS = [  # (label, category in data.json gallery)
     ("Our speakers", "Meet the Speakers"),
     ("Behind the scenes", "Behind the Scenes"),
 ]
-INVOLVE = [
-    ("01", "Suggest a Speaker", "Know someone with an idea worth spreading? Nominate them for a future edition.", "Nominate a speaker"),
-    ("02", "Join Our Team", "Curation, design, media, outreach or operations. Help us build the next edition.", "Apply to join"),
-    ("03", "Collaborate With Us", "Institutions and organisations can partner with us, within TEDx guidelines.", "Propose a partnership"),
+INVOLVE = [  # (num, title, text, cta, contact form)
+    ("01", "Suggest a Speaker", "Know someone with an idea worth spreading? Nominate them for a future edition.", "Nominate a speaker", "speaker"),
+    ("02", "Join Our Team", "Curation, design, media, outreach or operations. Help us build the next edition.", "Apply to join", "team"),
+    ("03", "Collaborate With Us", "Institutions and organisations can partner with us, within TEDx guidelines.", "Propose a partnership", "collaborate"),
 ]
 TBA = "To be announced"
 
@@ -181,7 +181,7 @@ def _speakers(edition: dict) -> None:
                         '<p class="spk-role">Edition 01 line-up</p>'
                         '<p class="spk-intro">Speakers are being curated. Profiles appear here once confirmed.</p></div>'
                     )
-            page_button("Suggest a Speaker", "pages/7_Contact.py", "spk_suggest", "p")
+            page_button("Suggest a Speaker", "pages/7_Contact.py", "spk_suggest", "p", query_params={"form": "speaker"})
 
 
 def _explore(explore: list[dict]) -> None:
@@ -225,12 +225,12 @@ def _involve() -> None:
     with st.container(key="home_involve"):
         show(_head("Join us", "Get Involved", "Three ways to be part of TEDx ICAR-NAARM."))
         cols = st.columns(3, gap="medium")
-        for col, (num, title, text, cta) in zip(cols, INVOLVE):
+        for col, (num, title, text, cta, form) in zip(cols, INVOLVE):
             with col:
                 with st.container(key=f"involve_{num}"):
                     show(f'<p class="inv-num">{num}</p><p class="inv-title">{_e(title)}</p>'
                          f'<p class="inv-text">{_e(text)}</p>')
-                    page_button(cta, "pages/7_Contact.py", f"inv_{num}", "g")
+                    page_button(cta, "pages/7_Contact.py", f"inv_{num}", "g", query_params={"form": form})
 
 
 # ── Page ─────────────────────────────────────────────────────────────────────

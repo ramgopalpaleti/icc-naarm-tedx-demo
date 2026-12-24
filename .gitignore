@@ -1,6 +1,7 @@
 __pycache__/
 *.pyc
 submissions.json
+submissions.json.tmp
 run_log.txt
 out.txt
 err.txt
