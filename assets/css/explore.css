@@ -1,0 +1,36 @@
+/* Explore TED — on top of design_system.css + inner.css. */
+
+.xr-head { margin-bottom: var(--sp-6); max-width: 720px; }
+.xr-head .ds-h2 { margin: 0; }
+
+.xr-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-5); }
+
+.xr {
+  display: flex; flex-direction: column; height: 100%;
+  background: var(--tedx-white); border: 1px solid var(--c-border); border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.xr:hover { border-color: var(--tedx-black); box-shadow: var(--shadow-2); transform: translateY(-4px); }
+.xr:focus-within { outline: 3px solid var(--tedx-red); outline-offset: 3px; }
+
+/* Art: one fixed ratio for every card */
+.xr-art { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--tedx-black); }
+.xr-art svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; transition: transform 700ms var(--ease); }
+.xr:hover .xr-art svg { transform: scale(1.06); }
+.xr-num {
+  position: absolute; left: var(--sp-4); top: var(--sp-4);
+  font: var(--fw-black) var(--fs-small)/1 var(--font-display); letter-spacing: .06em;
+  color: var(--tedx-white); background: rgba(17,17,17,.55); padding: 6px 10px; border-radius: var(--radius-sm);
+}
+
+.xr-body { display: flex; flex-direction: column; flex: 1; padding: var(--sp-5); }
+.xr-verb { font: var(--fw-bold) var(--fs-eyebrow)/1 var(--font-body) !important; letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--tedx-red) !important; margin: 0 0 var(--sp-3) !important; }
+.xr-title { font: var(--fw-black) var(--fs-h3)/1.2 var(--font-display) !important; color: var(--tedx-black) !important; margin: 0 0 var(--sp-2) !important; padding: 0 !important; }
+.xr-desc { font-size: var(--fs-small) !important; line-height: 1.6 !important; color: var(--c-text) !important; margin: 0 0 var(--sp-5) !important; flex: 1; }
+.xr-cta { align-self: flex-start; min-height: 42px; padding: 0 var(--sp-5); }
+.xr:hover .xr-cta { background: var(--tedx-black); color: var(--tedx-white) !important; }
+.xr-host { font-size: var(--fs-eyebrow) !important; color: var(--tedx-grey-500) !important; margin: var(--sp-3) 0 0 !important; }
+
+@media (max-width: 1024px) { .xr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px)  { .xr-grid { grid-template-columns: 1fr; } .xr-cta { align-self: stretch; } }
