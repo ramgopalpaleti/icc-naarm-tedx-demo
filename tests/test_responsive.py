@@ -62,10 +62,18 @@ py_src = "".join(open(p, encoding="utf-8").read() for p in glob.glob(os.path.joi
                  + glob.glob(os.path.join(ROOT, "components", "*.py")))
 check("st.html(style_html)" in ui_src and not re.search(r'st\.markdown\(\s*f?"<style>', py_src),
       "style blocks go through st.html, which takes no space (no blank strip above the header)")
-check("position: absolute !important; right: max(14px" in ds, "<=1180px: Menu button pinned to the header's right edge")
+b1180 = block(ds, "max-width: 1180px")
+check('[data-testid="stLayoutWrapper"]:has(> .st-key-tedx_links)' in b1180
+      and '[data-testid="stLayoutWrapper"]:has(> .st-key-tedx_cta)' in b1180,
+      "<=1180px: wrappers of the hidden desktop links/CTA are hidden too (no leftover gaps)")
+check("margin-left: auto !important" in b1180 and "position: absolute !important; right" not in ds,
+      "<=1180px: Menu button sits in the row, pushed right (not absolutely positioned)")
+check("overflow: hidden" not in block(ds, "max-width: 640px").split(".st-key-tedx_brand")[1].split("}")[0],
+      "phones: brand name is never clipped")
+check("position: static !important" in css["home.css"], "hero sample tag sits in the text flow, never over text")
 check('[data-testid="stPopoverBody"]:has([class*="st-key-navm_"])' in ds and "calc(100vw - 24px)" in ds,
       "open menu fits the screen width, scrolls if tall, Get Involved stays visible")
-check(".st-key-home_hero .sample-tag.top { top: auto;" in css["home.css"], "hero sample tag never covers the text")
+
 check("letter-spacing: .1em" in block(css["home.css"], "max-width: 640px"), "phones: hero eyebrow fits (tighter spacing)")
 for name in ["home.css", "inner.css"]:
     check(not re.search(r"(hero-title|pg-title|pull) span\s*\{", css[name]),

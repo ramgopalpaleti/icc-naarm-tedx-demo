@@ -480,7 +480,7 @@ button[data-testid="stSidebarCollapseButton"],
     padding: 10px 14px !important; min-height: 60px; gap: var(--sp-2) !important;
   }
   .st-key-tedx_header > [data-testid="stHorizontalBlock"] { gap: var(--sp-2) !important; }
-  .st-key-tedx_brand { flex: 0 1 auto !important; min-width: 0; overflow: hidden; }
+  .st-key-tedx_brand { flex: 0 1 auto !important; min-width: 0; }
   .bm-logo { width: 34px; height: 34px; }
   .bm-rule { height: 26px; margin: 0 10px; }
   .bm-ted, .bm-name { font-size: 1.1875rem; }
@@ -496,15 +496,22 @@ button[data-testid="stSidebarCollapseButton"],
   .bm-ted, .bm-name { font-size: 1.0625rem; }
 }
 
-/* Small laptops, tablets and phones: the Menu button is pinned to the header's right edge,
-   so nothing can push it off screen; the brand gets the remaining width. */
+/* Small laptops, tablets and phones: header row = [brand] ... [☰ Menu].
+   Streamlit wraps keyed blocks in layout wrappers; hiding only the inner block left the
+   wrappers (and their gaps) in the row, which pushed the Menu button off screen.
+   So the wrappers of the hidden desktop links and CTA are hidden too. */
 @media (max-width: 1180px) {
-  .st-key-tedx_header { position: sticky !important; }
-  .st-key-tedx_burger {
-    position: absolute !important; right: max(14px, calc(50vw - 720px)); top: 50%;
-    transform: translateY(-50%); margin: 0 !important; z-index: 3;
+  [data-testid="stLayoutWrapper"]:has(> .st-key-tedx_links),
+  [data-testid="stLayoutWrapper"]:has(> .st-key-tedx_cta),
+  [data-testid="stElementContainer"]:has(> .st-key-tedx_links),
+  [data-testid="stElementContainer"]:has(> .st-key-tedx_cta) { display: none !important; }
+  [data-testid="stLayoutWrapper"]:has(> .st-key-tedx_burger),
+  [data-testid="stElementContainer"]:has(> .st-key-tedx_burger) { margin-left: auto !important; flex: 0 0 auto !important; }
+  [data-testid="stLayoutWrapper"]:has(> .st-key-tedx_brand),
+  [data-testid="stElementContainer"]:has(> .st-key-tedx_brand) { flex: 0 1 auto !important; min-width: 0 !important; }
+  .st-key-tedx_header, .st-key-tedx_header > [data-testid="stHorizontalBlock"] {
+    gap: var(--sp-3) !important; justify-content: space-between !important;
   }
-  .st-key-tedx_brand { max-width: calc(100% - 110px); }
 }
 
 /* The open menu: fits the screen, compact rows, CTA always visible */
