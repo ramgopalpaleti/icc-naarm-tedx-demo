@@ -7,6 +7,17 @@ from components.navbar import render_navbar
 from utils.data_loader import load_data, save_submission
 from utils.validators import required, email, collect_errors
 
+def _report(ok: bool, msg: str, site: dict) -> None:
+    """Show success only when the entry was really stored."""
+    if ok:
+        st.success(msg)
+    else:
+        mail = site.get("email", "")
+        st.warning(
+            "We could not store your entry on this demo server. "
+            f"Please email it to {mail} so it is not lost."
+        )
+
 
 def render() -> None:
     data = load_data()
@@ -50,12 +61,12 @@ def render() -> None:
                     for e in errs:
                         st.error(e)
                 else:
-                    save_submission("speaker", {
+                    ok = save_submission("speaker", {
                         "speaker_name":s_name,"background":s_bg,"area":s_area,
                         "topic":s_topic,"reason":s_why,"links":s_links,
                         "your_name":s_your_name,"your_email":s_your_email,
                     })
-                    st.success("Thank you! Your nomination has been recorded. We review all nominations carefully.")
+                    _report(ok, "Thank you! Your nomination has been recorded. We review all nominations carefully.", site)
 
     # ── Join Our Team ─────────────────────────────────────────────
     with tabs[1]:
@@ -76,11 +87,11 @@ def render() -> None:
                     for e in errs:
                         st.error(e)
                 else:
-                    save_submission("join",{
+                    ok = save_submission("join",{
                         "name":j_name,"email":j_email,"phone":j_phone,
                         "area":j_area,"skills":j_skills,"intro":j_about,
                     })
-                    st.success("Thanks for your interest! We will reach out for future editions.")
+                    _report(ok, "Thanks for your interest! We will reach out for future editions.", site)
 
     # ── Collaborate ───────────────────────────────────────────────
     with tabs[2]:
@@ -103,10 +114,10 @@ def render() -> None:
                     for e in errs:
                         st.error(e)
                 else:
-                    save_submission("collab",{
+                    ok = save_submission("collab",{
                         "org":c_org,"person":c_per,"email":c_mail,"type":c_type,"message":c_msg,
                     })
-                    st.success("Proposal recorded. We will be in touch.")
+                    _report(ok, "Proposal recorded. We will be in touch.", site)
 
     # ── General Enquiry ───────────────────────────────────────────
     with tabs[3]:
@@ -128,8 +139,8 @@ def render() -> None:
                         for e in errs:
                             st.error(e)
                     else:
-                        save_submission("enquiry",{"name":e_name,"email":e_mail,"message":e_msg})
-                        st.success("Message received. We usually reply within a few days.")
+                        ok = save_submission("enquiry",{"name":e_name,"email":e_mail,"message":e_msg})
+                        _report(ok, "Message received. We usually reply within a few days.", site)
 
     divider()
     section_header("", "Event Location")
