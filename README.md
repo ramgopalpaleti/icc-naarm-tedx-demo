@@ -77,3 +77,22 @@ styled placeholder.
 - Use the TEDx event logo from the TEDx branding kit, not the TED logo.
 - Keep the TEDx independence disclaimer visible.
 - Verify permitted use of ICAR-NAARM institutional identity.
+
+## Design system
+
+All styling tokens live in `assets/css/design_system.css` and load on every page from `components/boot.py`.
+Python helpers live in `components/ui.py`.
+
+| Area | Classes / helpers |
+|---|---|
+| Colour tokens | `--tedx-red`, `--tedx-red-dark`, `--tedx-black`, `--tedx-grey-900`, `--tedx-white`, `--tedx-grey-100`, `--tedx-body` |
+| Type | `ds-display`, `ds-h1`..`ds-h4`, `ds-lead`, `ds-body`, `ds-small`, `ds-eyebrow` / `heading()`, `lead()`, `eyebrow()` |
+| Spacing | `--sp-1`..`--sp-10` (4px base), `--section-y` |
+| Buttons | `ds-btn--primary`, `--secondary`, `--ghost` / `button()`, `button_row()` |
+| Cards | `ds-card`, `--flat`, `--inverse`, `--accent` / `card()`, `stat()`, `tag()` |
+| Images | `ds-ratio--1x1/4x3/3x4/16x9/21x9`, `ds-img--mono`, placeholder / `image()` |
+| Sections | `ds-section`, `--alt`, `--inverse`, `ds-motif` / `section()`, `grid()` |
+| Breakpoints | 1280, 1024, 768, 425 |
+| States | hover on buttons, cards, links; red `:focus-visible` outline; reduced motion |
+
+Check it: `python tests/test_design_system.py`

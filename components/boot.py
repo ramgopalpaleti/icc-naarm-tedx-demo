@@ -2,6 +2,7 @@
 import streamlit as st
 
 from components.styles import CSS
+from components.ui import load_design_system
 from utils.assets import logo_src
 
 
@@ -12,6 +13,9 @@ def boot(title: str) -> None:
         layout="wide",
     )
     st.markdown(CSS, unsafe_allow_html=True)
+    # Central design system loads last so its tokens and states win.
+    if not load_design_system():
+        st.warning("Site styles could not load. Content is still available.")
     # Sidebar: brand panel
     logo = logo_src()
     if logo:
