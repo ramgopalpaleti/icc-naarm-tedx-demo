@@ -59,7 +59,7 @@ def render() -> None:
         with st.container(key="sec_hero"):
             index = "".join(f'<a href="#{_anchor(g["group"])}" target="_self">{_e(g["group"])}</a>' for g in ordered)
             show('<p class="pg-eyebrow">Our team</p>'
-                 '<h1 class="pg-title">The People <span>Behind the Platform.</span></h1>'
+                 '<h1 class="pg-title">The People <span class="hl">Behind the Platform.</span></h1>'
                  '<p class="pg-lead">Students, researchers and staff of ICAR-NAARM who bring each edition to life.</p>'
                  f'<div class="team-index">{index}</div>')
 

@@ -474,10 +474,32 @@ button[data-testid="stSidebarCollapseButton"],
   .bm-logo { width: 40px; height: 40px; }
   .bm-rule { height: 30px; }
 }
-@media (max-width: 425px) {
+/* Phones: header = [logo | TEDx ICAR-NAARM] ........ [☰ Menu], always inside the screen */
+@media (max-width: 640px) {
+  .st-key-tedx_header {
+    padding: 10px 14px !important; min-height: 60px; gap: var(--sp-2) !important;
+  }
+  .st-key-tedx_header > [data-testid="stHorizontalBlock"] { gap: var(--sp-2) !important; }
+  .st-key-tedx_brand { flex: 0 1 auto !important; min-width: 0; overflow: hidden; }
   .bm-logo { width: 34px; height: 34px; }
-  .bm-rule { margin: 0 var(--sp-2); }
-  .bm-ted, .bm-name { font-size: 1.125rem; }
+  .bm-rule { height: 26px; margin: 0 10px; }
+  .bm-ted, .bm-name { font-size: 1.1875rem; }
+  .bm-line { gap: 4px; }
+  .st-key-tedx_burger { flex: 0 0 auto !important; margin-left: auto !important; }
+  .st-key-tedx_burger button {
+    min-height: 38px !important; padding: 0 12px !important; font-size: .875rem !important; white-space: nowrap;
+  }
+}
+@media (max-width: 360px) {
+  .bm-rule { display: none; }
+  .bm-logo { margin-right: 8px; }
+  .bm-ted, .bm-name { font-size: 1.0625rem; }
+}
+
+/* Style-only blocks (injected <style>) must not take up space: they caused a blank strip above the header */
+[data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] [data-testid="stMarkdownContainer"] > style:only-child),
+[data-testid="stElementContainer"]:has([data-testid="stMarkdownContainer"] > style:first-child:last-child) {
+  display: none !important;
 }
 
 /* ── 9d. Page-link buttons ───────────────────────────────────────────

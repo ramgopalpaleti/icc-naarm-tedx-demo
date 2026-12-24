@@ -76,7 +76,7 @@ def _hero(site: dict, edition: dict) -> None:
         show(
             f'<p class="hero-eyebrow rise rise-1"><span class="dot"></span>'
             f'{_e(site.get("name", "TEDx ICAR-NAARM"))} &nbsp;·&nbsp; Edition {_e(edition.get("number", "01"))}</p>'
-            f'<h1 class="hero-title rise rise-2">{_e(HERO_HEADLINE[0])}<br><span>{_e(HERO_HEADLINE[1])}</span></h1>'
+            f'<h1 class="hero-title rise rise-2">{_e(HERO_HEADLINE[0])}<br><span class="hl">{_e(HERO_HEADLINE[1])}</span></h1>'
             f'<p class="hero-sub rise rise-3">{_e(HERO_SUB)}</p>'
             + sample_tag(site.get("hero_image", "")).replace('class="sample-tag"', 'class="sample-tag top"')
         )

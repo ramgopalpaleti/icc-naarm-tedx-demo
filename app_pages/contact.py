@@ -222,7 +222,7 @@ def render() -> None:
     with st.container(key="inner_page"):
         with st.container(key="sec_hero"):
             show('<p class="pg-eyebrow">Contact · Get involved</p>'
-                 '<h1 class="pg-title">Let’s build ideas <span>together.</span></h1>'
+                 '<h1 class="pg-title">Let’s build ideas <span class="hl">together.</span></h1>'
                  '<p class="pg-lead">Nominate a speaker, join the organising team, partner with us, or simply say hello.</p>')
 
         with st.container(key="sec_forms"):

@@ -118,7 +118,7 @@ def render() -> None:
 
         with st.container(key="sec_hero"):
             show('<p class="pg-eyebrow">The voices</p>'
-                 '<h1 class="pg-title">Meet the Voices <span>Behind the Ideas.</span></h1>'
+                 '<h1 class="pg-title">Meet the Voices <span class="hl">Behind the Ideas.</span></h1>'
                  '<p class="pg-lead">Researchers, practitioners and storytellers from every edition of TEDx ICAR-NAARM.</p>')
 
         if not speakers:

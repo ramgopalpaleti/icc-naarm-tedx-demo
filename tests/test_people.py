@@ -42,7 +42,7 @@ def links(at):
 at = start("pages/3_Speakers.py")
 h = html(at)
 check(not at.exception, f"Speakers renders {[str(e.value) for e in at.exception]}")
-check("Meet the Voices <span>Behind the Ideas.</span>" in h, "heading: Meet the Voices Behind the Ideas")
+check('Meet the Voices <span class="hl">Behind the Ideas.</span>' in h, "heading: Meet the Voices Behind the Ideas")
 check(h.count("To be announced") == 3 and "Speaker One" not in h, "3 empty seats, no invented speakers")
 check(("Suggest a Speaker", "Contact", "form=speaker") in links(at), "Suggest a Speaker -> Contact (speaker form)")
 
@@ -98,7 +98,7 @@ finally:
 at = start("pages/4_Our_Team.py")
 h = html(at)
 check(not at.exception, f"Our Team renders {[str(e.value) for e in at.exception]}")
-check("The People <span>Behind the Platform.</span>" in h, "heading: The People Behind the Platform")
+check('The People <span class="hl">Behind the Platform.</span>' in h, "heading: The People Behind the Platform")
 cats = ["Organising Committee", "Core Team", "Curation and Speaker Relations", "Design and Media",
         "Marketing and Outreach", "Operations and Logistics", "Volunteers"]
 pos = [h.find(f'<h2 class="ds-h2">{c}</h2>') for c in cats]

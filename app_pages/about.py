@@ -49,7 +49,7 @@ def render() -> None:
         # Hero
         with st.container(key="sec_hero"):
             show('<p class="pg-eyebrow">Our story</p>'
-                 '<h1 class="pg-title">From TED to <span>TEDx ICAR-NAARM.</span></h1>'
+                 '<h1 class="pg-title">From TED to <span class="hl">TEDx ICAR-NAARM.</span></h1>'
                  '<p class="pg-lead">A global idea, a local programme, and a campus of researchers '
                  "ready to share what they have learned.</p>")
 
@@ -70,7 +70,7 @@ def render() -> None:
         # Ideas Worth Spreading — pull quote
         with st.container(key="sec_dark_ideas"):
             show('<p class="ds-eyebrow">The idea</p>'
-                 '<p class="pull">Ideas <span>Worth</span> Spreading.</p>'
+                 '<p class="pull">Ideas <span class="hl">Worth</span> Spreading.</p>'
                  f'<p class="ds-lead">{_e(ted.get("ideas"))}</p>')
 
         # 02 — About TEDx

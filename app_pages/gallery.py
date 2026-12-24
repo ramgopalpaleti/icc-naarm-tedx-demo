@@ -157,7 +157,7 @@ def render() -> None:
             lead = (f"{real} photographs from the TEDx ICAR-NAARM stage, the audience and everything in between."
                     if real else "Photographs from Edition 01 will appear here after the event.")
             show('<p class="pg-eyebrow">Gallery</p>'
-                 '<h1 class="pg-title">Moments Worth <span>Remembering.</span></h1>'
+                 '<h1 class="pg-title">Moments Worth <span class="hl">Remembering.</span></h1>'
                  f'<p class="pg-lead">{_e(lead)}</p>')
 
         if not photos and not videos:

@@ -54,6 +54,16 @@ check(".st-key-tedx_burger { display: block !important; }" in b1180, "<=1180px: 
 check('.st-key-tedx_header > [data-testid="stHorizontalBlock"]' in ds and "flex-wrap: nowrap !important" in ds,
       "header row (and the flex row inside it) never wraps onto two lines")
 
+phone = block(ds, "max-width: 640px")
+check("margin-left: auto !important" in phone and ".st-key-tedx_brand { flex: 0 1 auto !important; min-width: 0;" in phone,
+      "phones: Menu pinned right, brand may shrink, so the Menu stays on screen")
+check("style:only-child" in ds, "style-only blocks take no space (no blank strip above the header)")
+check(".st-key-home_hero .sample-tag.top { top: auto;" in css["home.css"], "hero sample tag never covers the text")
+check("letter-spacing: .1em" in block(css["home.css"], "max-width: 640px"), "phones: hero eyebrow fits (tighter spacing)")
+for name in ["home.css", "inner.css"]:
+    check(not re.search(r"(hero-title|pg-title|pull) span\s*\{", css[name]),
+          f"{name}: red highlight uses .hl, not every span (Streamlit wraps heading text in a span)")
+
 # Grids
 check("min-width: calc(50% - var(--sp-5))" in block(ds, "max-width: 1024px"), "tablets: 3+ column grids become 2 per row")
 check("min-width: 100% !important; width: 100% !important;" in block(ds, "max-width: 640px"), "phones: columns stack to one")

@@ -53,7 +53,7 @@ def with_data(gallery=None, editions=None):
 at = start()
 h = html(at)
 check(not at.exception, f"Gallery renders {[str(e.value) for e in at.exception]}")
-check("Moments Worth <span>Remembering.</span>" in h, "heading: Moments Worth Remembering")
+check('Moments Worth <span class="hl">Remembering.</span>' in h, "heading: Moments Worth Remembering")
 n_ph = h.count('ph-label">Placeholder<')
 n_sample = h.count('class="sample-tag"')
 check(n_ph + n_sample == 6, f"all 6 tiles are marked: {n_sample} sample photos + {n_ph} placeholders")

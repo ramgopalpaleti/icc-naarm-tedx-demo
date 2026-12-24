@@ -86,7 +86,7 @@ def render() -> None:
     with st.container(key="inner_page"):
         with st.container(key="sec_hero"):
             show('<p class="pg-eyebrow">Discovery hub</p>'
-                 '<h1 class="pg-title">Explore Beyond <span>the Stage.</span></h1>'
+                 '<h1 class="pg-title">Explore Beyond <span class="hl">the Stage.</span></h1>'
                  '<p class="pg-lead">Eight official TED resources to keep the ideas going between editions.</p>')
 
         n = 0

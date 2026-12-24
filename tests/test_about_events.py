@@ -45,7 +45,7 @@ at, html, links = open_page("pages/1_About.py")
 check(not at.exception, f"About renders {[str(e.value) for e in at.exception]}")
 i_ted, i_tedx, i_local = html.find("About TED<"), html.find("About TEDx<"), html.find("About TEDx ICAR-NAARM<")
 check(-1 < i_ted < i_tedx < i_local, "order: About TED -> About TEDx -> About TEDx ICAR-NAARM")
-for text in ["1984", "Ideas <span>Worth</span> Spreading", "TEDx was created in 2009",
+for text in ["1984", 'Ideas <span class="hl">Worth</span> Spreading', "TEDx was created in 2009",
              "independently", "established by the Indian Council of Agricultural Research",
              "Vision", "Mission", "What we set out to do"]:
     check(text in html, f"About shows '{text}'")
