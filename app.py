@@ -1,4 +1,4 @@
-"""TEDx ICAR-NAARM — Home page (Streamlit multi-page entrypoint)."""
+"""TEDx ICAR-NAARM - Home page (Streamlit multi-page entrypoint)."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
