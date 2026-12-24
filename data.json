@@ -74,32 +74,38 @@
     {
       "category": "On the TEDx Stage",
       "title": "Speaker on stage",
-      "image": "assets/images/gallery/stage.jpg"
+      "image": "assets/images/gallery/stage.jpg",
+      "edition": "01"
     },
     {
       "category": "Meet the Speakers",
       "title": "Speaker interaction",
-      "image": "assets/images/gallery/speakers.jpg"
+      "image": "assets/images/gallery/speakers.jpg",
+      "edition": "01"
     },
     {
       "category": "Behind the Scenes",
       "title": "Stage setup",
-      "image": "assets/images/gallery/backstage.jpg"
+      "image": "assets/images/gallery/backstage.jpg",
+      "edition": "01"
     },
     {
       "category": "Audience and Community",
       "title": "Audience moments",
-      "image": "assets/images/gallery/audience.jpg"
+      "image": "assets/images/gallery/audience.jpg",
+      "edition": "01"
     },
     {
       "category": "Performances and Activities",
       "title": "Opening performance",
-      "image": "assets/images/gallery/performance.jpg"
+      "image": "assets/images/gallery/performance.jpg",
+      "edition": "01"
     },
     {
       "category": "Event Highlights",
       "title": "Full house",
-      "image": "assets/images/gallery/highlights.jpg"
+      "image": "assets/images/gallery/highlights.jpg",
+      "edition": "01"
     }
   ],
   "explore": [

@@ -1,0 +1,85 @@
+/* Gallery page — on top of design_system.css + inner.css. */
+
+/* Filter bar */
+.st-key-sec_gfilters { padding-top: var(--sp-6) !important; padding-bottom: var(--sp-5) !important; border-bottom: 1px solid var(--c-border); gap: var(--sp-3) !important; }
+.g-count { font-size: var(--fs-small); color: var(--tedx-grey-500); margin: 0; }
+.st-key-sec_gfilters [data-testid="stPills"] button { border-radius: var(--radius-pill) !important; font-weight: var(--fw-semi); }
+.st-key-sec_gfilters [data-testid="stPills"] button[kind="pillsActive"],
+.st-key-sec_gfilters [data-testid="stPills"] button[aria-checked="true"] {
+  background: var(--tedx-black) !important; color: var(--tedx-white) !important; border-color: var(--tedx-black) !important;
+}
+
+/* Masonry: three columns of tiles with mixed shapes */
+.st-key-sec_grid [data-testid="stColumn"] > div { gap: var(--sp-3) !important; }
+[class*="st-key-gtile_"] { position: relative; gap: 0 !important; }
+.gtile { position: relative; overflow: hidden; border-radius: var(--radius); background: var(--tedx-grey-100); }
+.gtile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 700ms var(--ease); }
+[class*="st-key-gtile_"]:hover .gtile img { transform: scale(1.05); }
+.gtile.tall  { aspect-ratio: 3 / 4; }
+.gtile.wide  { aspect-ratio: 4 / 3; }
+.gtile.square{ aspect-ratio: 1 / 1; }
+.gtile .cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: var(--sp-7) var(--sp-4) var(--sp-4);
+  background: linear-gradient(0deg, rgba(17,17,17,.82), rgba(17,17,17,0));
+  color: var(--tedx-white); font: var(--fw-bold) var(--fs-small)/1.35 var(--font-display);
+  transform: translateY(6px); opacity: .92; transition: transform var(--dur) var(--ease), opacity var(--dur) var(--ease);
+}
+[class*="st-key-gtile_"]:hover .gtile .cap { transform: none; opacity: 1; }
+.gtile .cap span { display: block; font: var(--fw-semi) var(--fs-eyebrow)/1.4 var(--font-body); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: rgba(255,255,255,.7); margin-bottom: 2px; }
+.gtile .expand {
+  position: absolute; top: var(--sp-3); right: var(--sp-3); width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: rgba(17,17,17,.6); color: var(--tedx-white);
+  font-size: 16px; opacity: 0; transition: opacity var(--dur) var(--ease);
+}
+[class*="st-key-gtile_"]:hover .gtile .expand, [class*="st-key-gtile_"]:focus-within .gtile .expand { opacity: 1; }
+.gtile .badge-video { position: absolute; top: var(--sp-3); left: var(--sp-3); }
+
+/* Placeholder tile: clearly marked */
+.gtile.ph { border: 1px dashed var(--tedx-grey-200); background:
+  repeating-radial-gradient(circle at 85% 15%, transparent 0 18px, rgba(230,43,30,.07) 18px 19px), var(--tedx-grey-100); }
+.gtile.ph .ph-label { position: absolute; top: var(--sp-3); left: var(--sp-3); }
+.gtile.ph .ph-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: var(--sp-6); color: var(--tedx-grey-500); font-size: var(--fs-small); }
+.gtile.ph .cap { background: none; color: var(--tedx-black); padding-top: 0; }
+.gtile.ph .cap span { color: var(--tedx-grey-500); }
+
+/* The whole tile is the "open" button (real st.button, made invisible on top) */
+[class*="st-key-gtile_"] [data-testid="stButton"] { position: absolute !important; inset: 0; z-index: 2; margin: 0 !important; }
+[class*="st-key-gtile_"] [data-testid="stButton"] button {
+  width: 100% !important; height: 100% !important; min-height: 0 !important; opacity: 0 !important;
+  border: 0 !important; padding: 0 !important; cursor: zoom-in;
+}
+[class*="st-key-gtile_"] [data-testid="stButton"] button:focus-visible { opacity: 1 !important; background: transparent !important; outline: 3px solid var(--tedx-red) !important; }
+[class*="st-key-gtile_"] [data-testid="stButton"] button p { position: absolute; left: -9999px; }
+
+/* Lightbox (st.dialog) — dark, near full screen */
+div[role="dialog"]:has(.st-key-lightbox) {
+  width: min(96vw, 1400px) !important; max-width: none !important;
+  background: var(--tedx-black) !important; color: var(--tedx-white) !important;
+  border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius-lg);
+}
+div[role="dialog"]:has(.st-key-lightbox) * { color: inherit; }
+div[role="dialog"]:has(.st-key-lightbox) button[aria-label="Close"] { color: var(--tedx-white) !important; }
+.st-key-lightbox { gap: var(--sp-4) !important; }
+.lb-stage { display: flex; align-items: center; justify-content: center; height: min(72vh, 820px); background: var(--tedx-black); border-radius: var(--radius); }
+.lb-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.lb-ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--sp-2); width: 100%; height: 100%; border: 1px dashed rgba(255,255,255,.2); border-radius: var(--radius); color: rgba(255,255,255,.55); font-size: var(--fs-small); text-align: center; padding: var(--sp-6); }
+.lb-ph b { font: var(--fw-bold) var(--fs-h4)/1.3 var(--font-display); color: var(--tedx-white); }
+.lb-meta { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--sp-5); flex-wrap: wrap; }
+.lb-meta p { margin: 0; }
+.lb-cap { font: var(--fw-bold) var(--fs-h4)/1.35 var(--font-display); color: var(--tedx-white) !important; }
+.lb-sub { font-size: var(--fs-small); color: rgba(255,255,255,.6) !important; margin-top: var(--sp-1) !important; }
+.lb-count { font: var(--fw-black) var(--fs-body)/1 var(--font-display); color: var(--tedx-red) !important; letter-spacing: .04em; }
+.st-key-lb_nav [data-testid="stButton"] button {
+  background: transparent !important; color: var(--tedx-white) !important; border: 1px solid rgba(255,255,255,.4) !important;
+  border-radius: var(--radius-pill) !important; min-height: 44px;
+}
+.st-key-lb_nav [data-testid="stButton"] button:hover { background: var(--tedx-white) !important; color: var(--tedx-black) !important; }
+.st-key-lb_nav [data-testid="stButton"] button:hover p { color: var(--tedx-black) !important; }
+
+/* Videos */
+.vid-cap { font: var(--fw-bold) var(--fs-small)/1.4 var(--font-display); color: var(--tedx-black); margin: var(--sp-2) 0 0; }
+
+@media (max-width: 768px) {
+  .lb-stage { height: 56vh; }
+  .gtile .expand { opacity: 1; }
+}
