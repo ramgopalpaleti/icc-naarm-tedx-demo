@@ -2,7 +2,7 @@
 import streamlit as st
 
 from components.cards import (
-    section_header, divider, event_banner, poster_frame, timeline, map_embed,
+    section_header, divider, event_banner, poster_frame, timeline, map_embed, nav_button,
 )
 from components.footer import render_footer
 from components.navbar import render_navbar
@@ -34,7 +34,7 @@ def render() -> None:
         if edition.get("registration_url"):
             st.link_button("Register Now →", edition["registration_url"])
         else:
-            st.info("Registration details will be announced here. Watch this space.")
+            nav_button("Get Notified", "/Contact", key="ev_notify")
         st.markdown("<br>", unsafe_allow_html=True)
         section_header("", "Event Schedule")
         sched = edition.get("schedule", [])

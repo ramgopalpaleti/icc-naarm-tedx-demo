@@ -4,6 +4,39 @@ import streamlit as st
 from components.styles import RED, BLACK, BODY_TEXT, WHITE
 from utils.assets import img_src
 
+# Map display name -> pages/X.py path (relative to tedx_site root)
+_PAGE_MAP: dict[str, str] = {
+    "/":            "app.py",
+    "/About":       "pages/1_About.py",
+    "/Events":      "pages/2_Events.py",
+    "/Speakers":    "pages/3_Speakers.py",
+    "/Our_Team":    "pages/4_Our_Team.py",
+    "/Gallery":     "pages/5_Gallery.py",
+    "/Explore_TED": "pages/6_Explore_TED.py",
+    "/Contact":     "pages/7_Contact.py",
+}
+
+
+def nav_button(label: str, page: str, key: str | None = None, primary: bool = False) -> None:
+    """Render a button that navigates within the same Streamlit app (same tab)."""
+    page_file = _PAGE_MAP.get(page, page)
+    if primary:
+        st.markdown(
+            f"""<style>
+            div[data-testid="stButton"] > button[kind="primary"] {{
+              background:#E62B1E !important; border:none !important; border-radius:999px !important;
+              color:#fff !important; font-weight:700 !important; padding:10px 24px !important;
+            }}
+            </style>""",
+            unsafe_allow_html=True,
+        )
+    if st.button(label, key=key, type="primary" if primary else "secondary",
+                 use_container_width=False):
+        try:
+            st.switch_page(page_file)
+        except Exception:
+            pass  # AppTest / standalone: no-op is safe
+
 
 def section_header(label: str, title: str, sub: str = "") -> None:
     st.markdown(f'<p class="tedx-section-label">{label}</p>', unsafe_allow_html=True)

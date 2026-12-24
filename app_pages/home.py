@@ -3,7 +3,7 @@ import streamlit as st
 
 from components.cards import (
     section_header, divider, stat_row, ticker, generic_card,
-    speaker_card, gallery_tile, poster_frame, campus_card,
+    speaker_card, gallery_tile, poster_frame, campus_card, nav_button,
 )
 from components.footer import render_footer
 from components.navbar import render_navbar
@@ -37,15 +37,16 @@ def render() -> None:
             </div>
             <h1>IDEAS THAT GROW.<br><span>PERSPECTIVES THAT INSPIRE.</span></h1>
             <p>{site.get("welcome","Welcome to TEDx ICAR-NAARM.")}</p>
-            <div class="hero-buttons">
-              <a class="btn-primary" href="/Events">Explore Our Event</a>
-              <a class="btn-secondary" href="/About">Discover Our Story</a>
-            </div>
           </div>
         </div>
         """,
         unsafe_allow_html=True,
     )
+    h1, h2 = st.columns([1, 5])
+    with h1:
+        nav_button("Explore Our Event", "/Events", key="hero_events", primary=True)
+    with h2:
+        nav_button("Discover Our Story", "/About", key="hero_about")
 
     # Ticker
     ticker([edition.get("theme","Ideas Worth Spreading"), "ICAR-NAARM Hyderabad",
@@ -65,7 +66,7 @@ def render() -> None:
             f'<p style="font-size:16px;line-height:1.75;color:#555;">{site.get("about_short","")}</p>',
             unsafe_allow_html=True,
         )
-        st.link_button("Discover Our Story →", "/About")
+        nav_button("Discover Our Story →", "/About", key="about_link")
     with right:
         campus_card(data.get("institution", {}))
 
@@ -90,12 +91,12 @@ def render() -> None:
         )
         b1, b2 = st.columns(2)
         with b1:
-            st.link_button("Explore Event →", "/Events")
+            nav_button("Explore Event →", "/Events", key="ev_explore", primary=True)
         with b2:
             if edition.get("registration_url"):
                 st.link_button("Register Now", edition["registration_url"])
             else:
-                st.link_button("Get Notified", f"mailto:{site.get('email','')}")
+                nav_button("Get Notified", "/Contact", key="ev_notify")
     with right:
         poster_frame(edition.get("poster",""), "Edition poster")
 
@@ -110,7 +111,7 @@ def render() -> None:
         for col, spk in zip(cols, speakers[:3]):
             with col:
                 speaker_card(spk)
-    st.link_button("Meet All Speakers →", "/Speakers")
+    nav_button("Meet All Speakers →", "/Speakers", key="spk_all")
 
     divider()
 
@@ -135,7 +136,7 @@ def render() -> None:
         for idx, item in enumerate(gallery):
             with cols[idx % 3]:
                 gallery_tile(item)
-    st.link_button("Explore Gallery →", "/Gallery")
+    nav_button("Explore Gallery →", "/Gallery", key="gal_all")
 
     divider()
 
@@ -146,6 +147,7 @@ def render() -> None:
     cols = st.columns(3)
     for col, title, icon, desc in zip(cols, titles, INVOLVE_ICONS, INVOLVE_DESCS):
         with col:
-            generic_card(icon, title, desc, "/Contact", "Get in touch")
+            generic_card(icon, title, desc)
+    nav_button("Contact / Get Involved →", "/Contact", key="involve_cta", primary=True)
 
     render_footer(data)
