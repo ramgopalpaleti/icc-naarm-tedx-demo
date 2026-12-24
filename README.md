@@ -125,6 +125,18 @@ Performances and Activities, Event Highlights. `size`: `tall`, `wide` or `square
 Home page photo slots are listed in `assets/images/README.txt`.
 Only use genuine, approved event photos. Missing files show a marked placeholder.
 
+**Sample photos.** Until real photos exist, 11 slots hold free-licence stand-ins from
+Wikimedia Commons (credits in `assets/images/SAMPLE_CREDITS.json`). Each shows a small
+"Sample photo" tag that links to its source and licence. To replace one, save your real
+photo under the **same file name** — the tag disappears automatically (the file no
+longer matches the recorded sample). Tools:
+
+```
+python tools/fetch_sample_photos.py --list           # which slots are sample / real / empty
+python tools/fetch_sample_photos.py --slot 12        # fetch a sample for one empty slot
+python tools/fetch_sample_photos.py --drop 7         # remove a sample that does not fit
+```
+
 **Optimise photos before committing** (keeps pages fast; files over 1.5 MB are skipped by the site):
 
 ```

@@ -53,8 +53,11 @@ at = start()
 h = html(at)
 check(not at.exception, f"Gallery renders {[str(e.value) for e in at.exception]}")
 check("Moments Worth <span>Remembering.</span>" in h, "heading: Moments Worth Remembering")
-check(h.count('ph-label">Placeholder<') == 6, "6 tiles clearly marked as placeholders")
-check("6 photos · 0 videos · 6 placeholders" in h, "count states how many are placeholders")
+n_ph = h.count('ph-label">Placeholder<')
+n_sample = h.count('class="sample-tag"')
+check(n_ph + n_sample == 6, f"all 6 tiles are marked: {n_sample} sample photos + {n_ph} placeholders")
+note = f" · {n_ph} placeholder{'s' if n_ph != 1 else ''}" if n_ph else ""
+check(f"6 photos · 0 videos{note}" in h, "count states how many are placeholders")
 for c in ["On the TEDx Stage", "Meet the Speakers", "Behind the Scenes", "Audience and Community",
           "Performances and Activities", "Event Highlights"]:
     check(c in h, f"category '{c}' present")
@@ -64,7 +67,8 @@ check('class="gtile tall' in h and 'class="gtile wide' in h and 'class="gtile sq
 at.button(key="open_m0").click().run()
 h = html(at)
 check(not at.exception and "lb-stage" in h and "1 / 6" in h, "tile opens the lightbox at 1 / 6")
-check("has not been added yet" in h, "lightbox labels a missing photo as placeholder")
+check("has not been added yet" in h or "Sample photo, not from TEDx ICAR-NAARM" in h,
+      "lightbox labels the photo as placeholder or as a credited sample")
 at.button(key="lb_next").click().run()
 check("2 / 6" in html(at), "Next -> 2 / 6")
 at.button(key="lb_prev").click().run()

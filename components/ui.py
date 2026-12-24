@@ -15,7 +15,7 @@ from functools import lru_cache
 
 import streamlit as st
 
-from utils.assets import img_src
+from utils.assets import img_src, sample_tag
 
 log = logging.getLogger("tedx.ui")
 
@@ -174,7 +174,7 @@ def image(src: str, alt: str, ratio: str = "4x3", mono: bool = False,
     cls = "ds-img--mono" if mono else ""
     hover = " ds-hover-zoom" if zoom else ""
     return (f'<div class="ds-ratio ds-ratio--{ratio}{hover}">'
-            f'<img class="{cls}" src="{url}" alt="{_e(alt)}" loading="lazy"></div>')
+            f'<img class="{cls}" src="{url}" alt="{_e(alt)}" loading="lazy">{sample_tag(src)}</div>')
 
 
 # ── Cards ────────────────────────────────────────────────────────────────────

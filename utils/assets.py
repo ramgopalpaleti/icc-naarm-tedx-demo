@@ -49,3 +49,61 @@ def img_src(image: str) -> str:
 
 def logo_src() -> str:
     return img_src(LOGO_PATH)
+
+
+# ── Sample photos (stand-ins until real event photos are added) ────────────
+CREDITS_PATH = os.path.join(BASE, "assets", "images", "SAMPLE_CREDITS.json")
+
+
+@lru_cache(maxsize=4)
+def _credits(mtime: float) -> dict:
+    import json
+    try:
+        with open(CREDITS_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def sample_credit(image: str) -> dict | None:
+    """Credit info when `image` is still a downloaded sample, else None.
+
+    A file replaced by a real photo stops counting as a sample automatically
+    (its checksum no longer matches the recorded one)."""
+    if not image or image.startswith(("http://", "https://", "data:")):
+        return None
+    try:
+        info = _credits(os.stat(CREDITS_PATH).st_mtime).get(image.replace("\\", "/"))
+    except OSError:
+        return None
+    if not info:
+        return None
+    path = os.path.join(BASE, image)
+    try:
+        import hashlib
+        st_ = os.stat(path)
+        if _sha1(path, st_.st_mtime, st_.st_size) != info.get("sha1"):
+            return None
+    except OSError:
+        return None
+    return info
+
+
+@lru_cache(maxsize=64)
+def _sha1(path: str, mtime: float, size: int) -> str:
+    import hashlib
+    with open(path, "rb") as f:
+        return hashlib.sha1(f.read()).hexdigest()
+
+
+def sample_tag(image: str) -> str:
+    """Small corner tag that labels a sample photo and links to its credit."""
+    import html as _html
+    info = sample_credit(image)
+    if not info:
+        return ""
+    who = _html.escape(f'{info.get("creator", "unknown")} · {info.get("license", "")} · {info.get("source", "")}', quote=True)
+    href = _html.escape(info.get("page_url") or info.get("license_url") or "#", quote=True)
+    return (f'<a class="sample-tag" href="{href}" target="_blank" rel="noopener" '
+            f'title="Sample photo, not from TEDx ICAR-NAARM. Credit: {who}">Sample photo</a>')

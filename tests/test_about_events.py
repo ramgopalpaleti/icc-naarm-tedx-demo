@@ -50,7 +50,8 @@ for text in ["1984", "Ideas <span>Worth</span> Spreading", "TEDx was created in 
     check(text in html, f"About shows '{text}'")
 objectives = json.load(open(os.path.join(ROOT, "data.json"), encoding="utf-8"))["objectives"]
 check(all(o in html for o in objectives), f"About lists all {len(objectives)} objectives")
-check(html.count("photo coming soon") == 3, "3 large photo slots with honest placeholders")
+photos = html.count("photo coming soon") + html.count('class="sample-tag"')
+check(photos == 3, f"3 large photo slots, each a marked sample or an honest placeholder (got {photos})")
 check('href="https://www.ted.com/about" target="_blank"' in html, "ted.com/about link opens new tab")
 check(("Explore Our Event", "Events", "") in links and ("Get Involved", "Contact", "") in links,
       "About buttons -> Events and Contact")

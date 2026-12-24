@@ -15,7 +15,7 @@ import streamlit as st
 from components.footer import render_footer
 from components.navbar import render_navbar
 from components.ui import load_css, page_button, show
-from utils.assets import img_src
+from utils.assets import img_src, sample_credit, sample_tag
 from utils.data_loader import load_data
 
 log = logging.getLogger("tedx.gallery")
@@ -103,9 +103,16 @@ def _lightbox(items_by_id: dict) -> None:
                      f'Photo for “{_e(item["caption"] or item["category"])}” has not been added yet.</div>')
         show(f'<div class="lb-stage">{stage}</div>')
         sub = " · ".join(x for x in (item["category"], item["edition_label"]) if x)
+        credit = sample_credit(item["image"])
+        credit_html = ""
+        if credit:
+            credit_html = (f'<p class="lb-sub">Sample photo, not from TEDx ICAR-NAARM — '
+                           f'{_e(credit.get("creator"))} · {_e(credit.get("license"))} · '
+                           f'<a href="{_e(credit.get("page_url"))}" target="_blank" rel="noopener">'
+                           f'{_e(credit.get("source"))} ↗</a></p>')
         show('<div class="lb-meta"><div>'
              f'<p class="lb-cap">{_e(item["caption"] or item["category"])}</p>'
-             f'<p class="lb-sub">{_e(sub)}</p></div>'
+             f'<p class="lb-sub">{_e(sub)}</p>{credit_html}</div>'
              f'<p class="lb-count">{idx + 1} / {len(ids)}</p></div>')
         with st.container(key="lb_nav", horizontal=True, horizontal_alignment="distribute"):
             if st.button("← Previous", key="lb_prev", disabled=len(ids) < 2):
@@ -123,7 +130,7 @@ def _tile(item: dict, shape: str, idx: int, ids: list[str], items_by_id: dict) -
     with st.container(key=f"gtile_{item['id']}"):
         if item["src"]:
             show(f'<div class="gtile {shape}"><img src="{item["src"]}" alt="{_e(label)}" loading="lazy" decoding="async">'
-                 '<span class="expand" aria-hidden="true">⤢</span>'
+                 f'{sample_tag(item["image"])}<span class="expand" aria-hidden="true">⤢</span>'
                  f'<div class="cap"><span>{_e(item["category"])}</span>{_e(item["caption"])}</div></div>')
         else:
             show(f'<div class="gtile {shape} ph"><span class="ds-tag ds-tag--accent ph-label">Placeholder</span>'

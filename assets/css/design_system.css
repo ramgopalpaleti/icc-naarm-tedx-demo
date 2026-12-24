@@ -490,6 +490,17 @@ button[data-testid="stSidebarCollapseButton"],
   font-size: var(--fs-eyebrow); color: rgba(255,255,255,.45);
 }
 
+/* ── 9f. Sample photo tag (stand-in images until real photos exist) ── */
+.sample-tag {
+  position: absolute; right: var(--sp-3); bottom: var(--sp-3); z-index: 3;
+  padding: 3px 8px; border-radius: var(--radius-sm);
+  background: rgba(17,17,17,.72); color: var(--tedx-white) !important;
+  font: var(--fw-semi) 11px/1.4 var(--font-body); letter-spacing: .04em;
+  text-decoration: none !important; pointer-events: auto;
+}
+.sample-tag:hover { background: var(--tedx-red); }
+.sample-tag.top { top: var(--sp-3); bottom: auto; }
+
 /* ── 10. Reduced motion ───────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; animation-iteration-count: 1 !important; }

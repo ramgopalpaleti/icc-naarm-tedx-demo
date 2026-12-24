@@ -33,6 +33,7 @@
 }
 [class*="st-key-gtile_"]:hover .gtile .expand, [class*="st-key-gtile_"]:focus-within .gtile .expand { opacity: 1; }
 .gtile .badge-video { position: absolute; top: var(--sp-3); left: var(--sp-3); }
+.gtile .sample-tag { top: var(--sp-3); left: var(--sp-3); right: auto; bottom: auto; }
 
 /* Placeholder tile: clearly marked */
 .gtile.ph { border: 1px dashed var(--tedx-grey-200); background:

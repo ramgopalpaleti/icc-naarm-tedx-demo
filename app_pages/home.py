@@ -16,7 +16,7 @@ import streamlit as st
 from components.footer import render_footer
 from components.navbar import render_navbar
 from components.ui import load_css, page_button, show
-from utils.assets import img_src, logo_src
+from utils.assets import img_src, logo_src, sample_tag
 from utils.data_loader import load_data
 
 log = logging.getLogger("tedx.home")
@@ -53,7 +53,7 @@ def _photo(src: str, alt: str, ratio: str, missing_text: str, mono: bool = False
                 f'<div class="ds-img-placeholder" role="img" aria-label="{_e(alt)}">{_e(missing_text)}</div></div>')
     cls = ' class="ds-img--mono"' if mono else ""
     return (f'<div class="ds-ratio ds-ratio--{ratio} ds-hover-zoom">'
-            f'<img{cls} src="{url}" alt="{_e(alt)}" loading="lazy"></div>')
+            f'<img{cls} src="{url}" alt="{_e(alt)}" loading="lazy">{sample_tag(src)}</div>')
 
 
 def _head(eyebrow: str, title: str, lead: str = "") -> str:
@@ -78,6 +78,7 @@ def _hero(site: dict, edition: dict) -> None:
             f'{_e(site.get("name", "TEDx ICAR-NAARM"))} &nbsp;·&nbsp; Edition {_e(edition.get("number", "01"))}</p>'
             f'<h1 class="hero-title rise rise-2">{_e(HERO_HEADLINE[0])}<br><span>{_e(HERO_HEADLINE[1])}</span></h1>'
             f'<p class="hero-sub rise rise-3">{_e(HERO_SUB)}</p>'
+            + sample_tag(site.get("hero_image", "")).replace('class="sample-tag"', 'class="sample-tag top"')
         )
         with st.container(key="hero_actions", horizontal=True, gap="small"):
             page_button("Explore Our Event", "pages/2_Events.py", "hero_event", "p")
@@ -98,7 +99,8 @@ def _about(site: dict, inst: dict) -> None:
         with left:
             url = img_src(site.get("about_image", ""))
             if url:
-                inner = f'<div class="ds-ratio ds-ratio--4x3"><img src="{url}" alt="ICAR-NAARM campus"></div>'
+                inner = (f'<div class="ds-ratio ds-ratio--4x3"><img src="{url}" alt="Campus">'
+                         f'{sample_tag(site.get("about_image", ""))}</div>')
             else:
                 logo = logo_src()
                 logo_img = f'<img src="{logo}" alt="">' if logo else ""
@@ -207,7 +209,8 @@ def _moments(gallery: list[dict]) -> None:
     for label, cat in MOMENT_SLOTS:
         item = by_cat.get(cat, {})
         url = img_src(item.get("image", ""))
-        media = (f'<img src="{url}" alt="{_e(label)}" loading="lazy">' if url
+        tag = sample_tag(item.get("image", "")).replace('class="sample-tag"', 'class="sample-tag top"')
+        media = (f'<img src="{url}" alt="{_e(label)}" loading="lazy">{tag}' if url
                  else '<div class="tile-ph">Photos from Edition 01 will appear here</div>')
         tiles.append(f'<div class="tile">{media}<div class="tile-label"><span>{_e(cat)}</span>{_e(label)}</div></div>')
     with st.container(key="home_moments"):
