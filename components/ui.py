@@ -73,6 +73,31 @@ def load_design_system() -> bool:
     return True
 
 
+@lru_cache(maxsize=8)
+def _read_extra_css(name: str) -> str:
+    path = os.path.join(BASE, "assets", "css", name)
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return _compact(f.read())
+    except OSError as exc:
+        log.error("stylesheet %s missing: %s", name, exc)
+        return ""
+
+
+def load_css(name: str) -> bool:
+    """Inject a page stylesheet from assets/css/ (same safe format as the system)."""
+    css = _read_extra_css(name)
+    if css:
+        st.markdown(f"<style>\n{css}\n</style>", unsafe_allow_html=True)
+    return bool(css)
+
+
+def page_button(label: str, page: str, key: str, kind: str = "p") -> None:
+    """A real st.page_link styled as a button. kind: p | s | l | g."""
+    with st.container(key=f"btn{kind}_{key}", width="content"):
+        st.page_link(page, label=label)
+
+
 def show(fragment: str) -> None:
     """Render any HTML fragment built with the helpers below."""
     st.markdown(fragment, unsafe_allow_html=True)

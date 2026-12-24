@@ -4,14 +4,26 @@
     "tagline": "Ideas worth spreading, rooted in research.",
     "welcome": "Welcome to TEDx ICAR-NAARM, a platform for discovering ideas, perspectives and stories that encourage us to think differently. Explore ideas, meet inspiring voices and be part of conversations that can create meaningful change.",
     "about_short": "TEDx ICAR-NAARM aims to create a space where diverse perspectives, experiences and ideas can come together. Through speakers and thought-provoking conversations, the platform seeks to encourage curiosity, learning and meaningful engagement.",
-    "email": "tedxicarnaarm@example.org",
+    "email": "",
     "maps_query": "ICAR-National Academy of Agricultural Research Management, Hyderabad",
     "socials": [
-      {"label": "Instagram", "url": "https://www.instagram.com/"},
-      {"label": "LinkedIn", "url": "https://www.linkedin.com/"},
-      {"label": "YouTube", "url": "https://www.youtube.com/"}
+      {
+        "label": "Instagram",
+        "url": ""
+      },
+      {
+        "label": "LinkedIn",
+        "url": ""
+      },
+      {
+        "label": "YouTube",
+        "url": ""
+      }
     ],
-    "institution_url": "https://www.naarm.org.in/"
+    "institution_url": "https://www.naarm.org.in/",
+    "hero_image": "assets/images/hero/hero.jpg",
+    "about_image": "assets/images/hero/about.jpg",
+    "address": "ICAR-NAARM, Rajendranagar, Hyderabad, Telangana 500030"
   },
   "institution": {
     "full_name": "ICAR - National Academy of Agricultural Research Management",
@@ -23,7 +35,7 @@
   },
   "edition": {
     "number": "01",
-    "poster": "assets/posters/edition01.jpg",
+    "poster": "assets/images/events/edition01.jpg",
     "theme": "Ideas That Grow",
     "year": "2027",
     "date": "To be announced",
@@ -31,87 +43,181 @@
     "description": "Our first edition brings together voices from science, farming, policy and design to ask what meaningful change looks like when it starts from the ground up.",
     "registration_url": "",
     "schedule": [
-      {"time": "09:00", "item": "Doors open and registration"},
-      {"time": "10:00", "item": "Opening remarks and intro to TEDx"},
-      {"time": "10:30", "item": "Session 1: Speaker talks"},
-      {"time": "11:45", "item": "Break and community interactions"},
-      {"time": "12:15", "item": "Session 2: Speaker talks"},
-      {"time": "13:30", "item": "Closing and group photo"}
-    ],
-    "speakers": [
       {
-        "name": "Speaker One",
-        "designation": "Agricultural Scientist",
-        "bio": "Studies how small farms adapt to a changing climate.",
-        "topic": "Farming beyond the forecast",
-        "image": "",
-        "talk_url": ""
+        "time": "09:00",
+        "item": "Doors open and registration"
       },
       {
-        "name": "Speaker Two",
-        "designation": "Policy Researcher",
-        "bio": "Works on food systems and rural livelihoods.",
-        "topic": "The price of a plate",
-        "image": "",
-        "talk_url": ""
+        "time": "10:00",
+        "item": "Opening remarks and intro to TEDx"
       },
       {
-        "name": "Speaker Three",
-        "designation": "Designer and Educator",
-        "bio": "Builds learning tools for village classrooms.",
-        "topic": "Designing for the last mile",
-        "image": "",
-        "talk_url": ""
+        "time": "10:30",
+        "item": "Session 1: Speaker talks"
+      },
+      {
+        "time": "11:45",
+        "item": "Break and community interactions"
+      },
+      {
+        "time": "12:15",
+        "item": "Session 2: Speaker talks"
+      },
+      {
+        "time": "13:30",
+        "item": "Closing and group photo"
       }
-    ]
+    ],
+    "speakers": []
   },
   "past_editions": [],
   "team": [
     {
       "group": "Organising Committee",
       "members": [
-        {"name": "Member One", "role": "Lead", "intro": "Curates the overall direction of the event.", "image": ""},
-        {"name": "Member Two", "role": "Co-lead", "intro": "Handles partnerships and approvals.", "image": ""}
+        {
+          "name": "Member One",
+          "role": "Lead",
+          "intro": "Curates the overall direction of the event.",
+          "image": ""
+        },
+        {
+          "name": "Member Two",
+          "role": "Co-lead",
+          "intro": "Handles partnerships and approvals.",
+          "image": ""
+        }
       ]
     },
     {
       "group": "Curation and Speaker Relations",
-      "members": [{"name": "Member Three", "role": "Curator", "intro": "Finds and coaches speakers.", "image": ""}]
+      "members": [
+        {
+          "name": "Member Three",
+          "role": "Curator",
+          "intro": "Finds and coaches speakers.",
+          "image": ""
+        }
+      ]
     },
     {
       "group": "Design and Media",
-      "members": [{"name": "Member Four", "role": "Designer", "intro": "Owns visuals and the stage look.", "image": ""}]
+      "members": [
+        {
+          "name": "Member Four",
+          "role": "Designer",
+          "intro": "Owns visuals and the stage look.",
+          "image": ""
+        }
+      ]
     },
     {
       "group": "Marketing and Outreach",
-      "members": [{"name": "Member Five", "role": "Outreach Lead", "intro": "Runs campaigns and social channels.", "image": ""}]
+      "members": [
+        {
+          "name": "Member Five",
+          "role": "Outreach Lead",
+          "intro": "Runs campaigns and social channels.",
+          "image": ""
+        }
+      ]
     },
     {
       "group": "Operations and Logistics",
-      "members": [{"name": "Member Six", "role": "Ops Lead", "intro": "Venue, permits and event-day flow.", "image": ""}]
+      "members": [
+        {
+          "name": "Member Six",
+          "role": "Ops Lead",
+          "intro": "Venue, permits and event-day flow.",
+          "image": ""
+        }
+      ]
     },
     {
       "group": "Volunteers",
-      "members": [{"name": "Volunteer Team", "role": "Support", "intro": "Makes the event day happen.", "image": ""}]
+      "members": [
+        {
+          "name": "Volunteer Team",
+          "role": "Support",
+          "intro": "Makes the event day happen.",
+          "image": ""
+        }
+      ]
     }
   ],
   "gallery": [
-    {"category": "On the TEDx Stage", "title": "Speaker on stage", "image": ""},
-    {"category": "Meet the Speakers", "title": "Speaker interaction", "image": ""},
-    {"category": "Behind the Scenes", "title": "Stage setup", "image": ""},
-    {"category": "Audience and Community", "title": "Audience moments", "image": ""},
-    {"category": "Performances and Activities", "title": "Opening performance", "image": ""},
-    {"category": "Event Highlights", "title": "Full house", "image": ""}
+    {
+      "category": "On the TEDx Stage",
+      "title": "Speaker on stage",
+      "image": "assets/images/gallery/stage.jpg"
+    },
+    {
+      "category": "Meet the Speakers",
+      "title": "Speaker interaction",
+      "image": "assets/images/gallery/speakers.jpg"
+    },
+    {
+      "category": "Behind the Scenes",
+      "title": "Stage setup",
+      "image": "assets/images/gallery/backstage.jpg"
+    },
+    {
+      "category": "Audience and Community",
+      "title": "Audience moments",
+      "image": "assets/images/gallery/audience.jpg"
+    },
+    {
+      "category": "Performances and Activities",
+      "title": "Opening performance",
+      "image": "assets/images/gallery/performance.jpg"
+    },
+    {
+      "category": "Event Highlights",
+      "title": "Full house",
+      "image": "assets/images/gallery/highlights.jpg"
+    }
   ],
   "explore": [
-    {"title": "TED Talks", "desc": "Talks across science, technology, culture, business and society.", "url": "https://www.ted.com/talks"},
-    {"title": "TED-Ed", "desc": "Educational videos, animations and learning resources.", "url": "https://ed.ted.com/"},
-    {"title": "TED Podcasts", "desc": "Conversations and perspectives through audio programmes.", "url": "https://www.ted.com/podcasts"},
-    {"title": "TED Newsletters", "desc": "Featured talks and curated ideas in your inbox.", "url": "https://www.ted.com/newsletters"},
-    {"title": "TED Fellows", "desc": "Individuals working on innovative ideas around the world.", "url": "https://fellows.ted.com/"},
-    {"title": "TED Translators", "desc": "Help make TED Talks accessible across languages.", "url": "https://www.ted.com/participate/translate"},
-    {"title": "TED Community", "desc": "The wider TED community, initiatives and ways to participate.", "url": "https://www.ted.com/community"},
-    {"title": "TEDx Events", "desc": "Independently organised TEDx events worldwide.", "url": "https://www.ted.com/tedx/events"}
+    {
+      "title": "TED Talks",
+      "desc": "Talks across science, technology, culture, business and society.",
+      "url": "https://www.ted.com/talks"
+    },
+    {
+      "title": "TED-Ed",
+      "desc": "Educational videos, animations and learning resources.",
+      "url": "https://ed.ted.com/"
+    },
+    {
+      "title": "TED Podcasts",
+      "desc": "Conversations and perspectives through audio programmes.",
+      "url": "https://www.ted.com/podcasts"
+    },
+    {
+      "title": "TED Newsletters",
+      "desc": "Featured talks and curated ideas in your inbox.",
+      "url": "https://www.ted.com/newsletters"
+    },
+    {
+      "title": "TED Fellows",
+      "desc": "Individuals working on innovative ideas around the world.",
+      "url": "https://fellows.ted.com/"
+    },
+    {
+      "title": "TED Translators",
+      "desc": "Help make TED Talks accessible across languages.",
+      "url": "https://www.ted.com/participate/translate"
+    },
+    {
+      "title": "TED Community",
+      "desc": "The wider TED community, initiatives and ways to participate.",
+      "url": "https://www.ted.com/community"
+    },
+    {
+      "title": "TEDx Events",
+      "desc": "Independently organised TEDx events worldwide.",
+      "url": "https://www.ted.com/tedx/events"
+    }
   ],
   "about_ted": "TED is a nonprofit organisation dedicated to discovering and spreading ideas that spark conversation, deepen understanding and drive meaningful change. Its mission rests on the idea of Ideas Worth Spreading, carried through global initiatives in talks, education and community.",
   "about_tedx": "TEDx is a programme of local, self-organised events that bring the spirit of TED to communities everywhere. TEDx events combine live speakers and recorded TED Talks to spark conversation and connection at the local level.",
@@ -123,11 +229,22 @@
     "Create opportunities to discover ideas that challenge existing perspectives."
   ],
   "stats": [
-    {"label": "Speakers", "value": "03"},
-    {"label": "Edition", "value": "01"},
-    {"label": "Talk Hours", "value": "4"},
-    {"label": "Campus Est.", "value": "1976"},
-    {"label": "Ideas", "value": "\u221e"}
+    {
+      "label": "Speakers",
+      "value": "03"
+    },
+    {
+      "label": "Edition",
+      "value": "01"
+    },
+    {
+      "label": "Campus Est.",
+      "value": "1976"
+    },
+    {
+      "label": "Ideas",
+      "value": "∞"
+    }
   ],
-  "disclaimer": "This TEDx event is operated under license from TED."
+  "disclaimer": "This independent TEDx event is operated under license from TED."
 }
