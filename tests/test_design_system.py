@@ -60,9 +60,12 @@ check('target="_self"' in ui.button("About", "/About"), "internal button stays i
 check("ds-img-placeholder" in ui.image("missing.jpg", "x"), "missing image shows placeholder")
 
 # 5. CSS reaches every page
-pages = [os.path.join(ROOT, "app.py")] + sorted(glob.glob(os.path.join(ROOT, "pages", "*.py")))
+pages = ["app.py"] + [os.path.relpath(p, ROOT).replace("\\", "/") for p in sorted(glob.glob(os.path.join(ROOT, "pages", "*.py")))]
+at = AppTest.from_file(os.path.join(ROOT, "app.py"), default_timeout=60)
+at.run()
 for path in pages:
-    at = AppTest.from_file(path, default_timeout=60)
+    if path != "app.py":
+        at.switch_page(path)
     at.run()
     loaded = any(ui.CSS_MARKER in (m.value or "") for m in at.markdown)
     errors = [str(e.value) for e in at.exception]

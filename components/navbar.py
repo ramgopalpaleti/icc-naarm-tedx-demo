@@ -1,134 +1,91 @@
-"""Sticky top nav bar — visual shell in HTML, links via st.page_link (same-app, same tab)."""
+"""
+Site header for TEDx ICAR-NAARM.
+
+Real Streamlit navigation only:
+- every link is st.page_link -> same-tab route to a registered page
+- the mobile menu is st.popover; a link inside it reruns the app on the
+  new page, which closes the menu
+Layout uses horizontal containers (they never stack like st.columns do on
+small screens). Styling lives in assets/css/design_system.css, section
+"Site header", hooked to the stable `st-key-*` classes of keyed containers.
+"""
+from __future__ import annotations
+
+import logging
+
 import streamlit as st
 
 from utils.assets import logo_src
 
-_PAGES = [
-    ("Home",        "app.py"),
-    ("About",       "pages/1_About.py"),
-    ("Events",      "pages/2_Events.py"),
-    ("Speakers",    "pages/3_Speakers.py"),
-    ("Our Team",    "pages/4_Our_Team.py"),
-    ("Gallery",     "pages/5_Gallery.py"),
-    ("Explore TED", "pages/6_Explore_TED.py"),
-    ("Contact",     "pages/7_Contact.py"),
+log = logging.getLogger("tedx.navbar")
+
+# (label, page file, key slug) — order is the menu order
+NAV_ITEMS: list[tuple[str, str, str]] = [
+    ("Home",        "app.py",                 "home"),
+    ("About",       "pages/1_About.py",       "about"),
+    ("Events",      "pages/2_Events.py",      "events"),
+    ("Speakers",    "pages/3_Speakers.py",    "speakers"),
+    ("Our Team",    "pages/4_Our_Team.py",    "team"),
+    ("Gallery",     "pages/5_Gallery.py",     "gallery"),
+    ("Explore TED", "pages/6_Explore_TED.py", "explore"),
+    ("Contact",     "pages/7_Contact.py",     "contact"),
 ]
-
-_NAV_CSS = """
-<style>
-/* ── Sticky nav bar shell ───────────────────────────────────────── */
-.tedx-nav-shell {
-  position: sticky; top: 0; z-index: 999;
-  background: rgba(17,17,17,.97);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  padding: 0 32px;
-  height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 0 -24px 0 -24px;
-}
-.nav-logo-txt {
-  font-family: 'Manrope', 'Inter', sans-serif;
-  font-weight: 800; font-size: 17px; color: #fff;
-  display: flex; align-items: center; gap: 10px; white-space: nowrap;
-}
-.nav-logo-txt img {
-  width: 36px; height: 36px; border-radius: 50%;
-  background: #fff; padding: 2px; object-fit: contain;
-}
-
-/* ── Nav links row ──────────────────────────────────────────────── */
-/* Reset the column gap so links pack tightly */
-.nav-links-row [data-testid="stHorizontalBlock"] {
-  gap: 0 !important;
-  align-items: center !important;
-}
-/* Strip Streamlit's default page-link padding and color */
-.nav-links-row [data-testid="stPageLink"] {
-  padding: 0 !important;
-  margin: 0 !important;
-}
-.nav-links-row [data-testid="stPageLink"] > a {
-  /* Reset blue link color */
-  color: rgba(255,255,255,.75) !important;
-  font-family: 'Inter', sans-serif !important;
-  font-size: 13px !important;
-  font-weight: 500 !important;
-  white-space: nowrap !important;
-  padding: 8px 10px !important;
-  border-radius: 8px !important;
-  text-decoration: none !important;
-  display: inline-block !important;
-  transition: color .2s ease, background .2s ease !important;
-  line-height: 1 !important;
-}
-.nav-links-row [data-testid="stPageLink"] > a:hover {
-  color: #fff !important;
-  background: rgba(255,255,255,.08) !important;
-}
-/* Last item (Contact) = red CTA pill */
-.nav-links-row [data-testid="stPageLink"]:last-child > a {
-  background: #E62B1E !important;
-  color: #fff !important;
-  border-radius: 999px !important;
-  font-weight: 700 !important;
-  font-size: 12px !important;
-  padding: 8px 18px !important;
-  letter-spacing: .3px !important;
-}
-.nav-links-row [data-testid="stPageLink"]:last-child > a:hover {
-  background: #B91F19 !important;
-}
-/* Strip the icon Streamlit adds before page link labels */
-.nav-links-row [data-testid="stPageLink"] svg {
-  display: none !important;
-}
-/* The whole nav-links row sits on a dark background, flush with the shell */
-.nav-links-row {
-  background: rgba(17,17,17,.97);
-  margin: -2px -24px 24px -24px !important;
-  padding: 10px 32px;
-  border-bottom: 1px solid rgba(255,255,255,.08);
-  display: flex;
-  align-items: center;
-}
-</style>
-"""
+CTA_LABEL, CTA_PAGE = "Get Involved", "pages/7_Contact.py"
+_SLUGS = {label: slug for label, _, slug in NAV_ITEMS}
 
 
-def render_navbar(active: str = "Home") -> None:
-    logo = logo_src()
-    logo_img = (
-        f'<img src="{logo}" alt="ICAR-NAARM logo">'
-        if logo
-        else '<span style="color:#E62B1E;font-size:20px;">&#x25CF;</span>'
-    )
-
-    # Dark shell with logo
+def _active_style(active: str) -> None:
+    """Mark the current page in both menus (scoped to its keyed container)."""
+    slug = _SLUGS.get(active)
+    if not slug:
+        log.warning("render_navbar: unknown active page %r", active)
+        return
     st.markdown(
-        f'{_NAV_CSS}'
-        f'<div class="tedx-nav-shell">'
-        f'<div class="nav-logo-txt">{logo_img} TEDx ICAR-NAARM</div>'
-        f'</div>',
+        "<style>"
+        f".st-key-navd_{slug} a{{color:var(--tedx-black)!important;}}"
+        f".st-key-navd_{slug} a::after{{transform:scaleX(1)!important;}}"
+        f".st-key-navm_{slug} a{{color:var(--tedx-black)!important;"
+        "border-left-color:var(--tedx-red)!important;background:var(--tedx-grey-100)!important;}"
+        "</style>",
         unsafe_allow_html=True,
     )
 
-    # Nav links as st.page_link in a tight single row
-    st.markdown('<div class="nav-links-row">', unsafe_allow_html=True)
-    try:
-        cols = st.columns([1, 1, 1, 1, 1, 1, 1, 1.4])
-        for col, (name, page_file) in zip(cols, _PAGES):
-            with col:
-                st.page_link(page_file, label=name)
-    except Exception:
-        # Fallback for AppTest or missing page registry
-        links_html = " ".join(
-            f'<a href="/{n.replace(" ","_")}" '
-            f'style="color:rgba(255,255,255,.75);font-size:13px;font-weight:500;'
-            f'padding:8px 10px;border-radius:8px;text-decoration:none;">{n}</a>'
-            for n, _ in _PAGES
-        )
-        st.markdown(links_html, unsafe_allow_html=True)
-    st.markdown('</div>', unsafe_allow_html=True)
+
+def _link(label: str, page: str, key: str) -> None:
+    with st.container(key=key, width="content"):
+        st.page_link(page, label=label)
+
+
+def render_navbar(active: str = "Home") -> None:
+    _active_style(active)
+    logo = logo_src()
+
+    with st.container(key="tedx_header", horizontal=True, horizontal_alignment="distribute",
+                      vertical_alignment="center", gap="medium"):
+        # Brand: logo + name, both go Home
+        with st.container(key="tedx_brand", horizontal=True, vertical_alignment="center",
+                          gap="small", width="content"):
+            if logo:
+                st.markdown(
+                    f'<img class="tedx-brand-logo" src="{logo}" alt="TEDx ICAR-NAARM logo">',
+                    unsafe_allow_html=True,
+                )
+            st.page_link("app.py", label="TEDx ICAR-NAARM")
+
+        # Right side: desktop links, CTA, mobile menu
+        with st.container(key="tedx_right", horizontal=True, horizontal_alignment="right",
+                          vertical_alignment="center", gap="small", width="content"):
+            with st.container(key="tedx_links", horizontal=True, vertical_alignment="center",
+                              gap="small", width="content"):
+                for label, page, slug in NAV_ITEMS:
+                    _link(label, page, f"navd_{slug}")
+
+            with st.container(key="tedx_cta", width="content"):
+                st.page_link(CTA_PAGE, label=CTA_LABEL)
+
+            with st.container(key="tedx_burger", width="content"):
+                with st.popover("☰  Menu", help="Open menu"):
+                    for label, page, slug in NAV_ITEMS:
+                        _link(label, page, f"navm_{slug}")
+                    with st.container(key="tedx_cta_m"):
+                        st.page_link(CTA_PAGE, label=CTA_LABEL)
