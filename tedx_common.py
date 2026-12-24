@@ -172,6 +172,22 @@ def boot(title):
         layout="wide",
     )
     st.markdown(CSS, unsafe_allow_html=True)
+    # Sidebar logo
+    logo_src = _img_src("assets/icar_naarm_logo.png")
+    if logo_src:
+        st.sidebar.markdown(
+            f'<div style="text-align:center;padding:20px 10px 8px 10px;">'
+            f'<img src="{logo_src}" alt="ICAR-NAARM logo" '
+            'style="width:90px;border-radius:50%;background:#fff;padding:5px;">'
+            "</div>",
+            unsafe_allow_html=True,
+        )
+    st.sidebar.markdown(
+        '<p style="text-align:center;font-family:\'Space Grotesk\',sans-serif;'
+        'font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#9a9aa2;'
+        'margin:0 0 16px 0;">TEDx ICAR-NAARM</p>',
+        unsafe_allow_html=True,
+    )
 
 
 def hero(chip, headline, text):
@@ -241,13 +257,24 @@ def link_card(title, desc, url):
 
 
 def campus_card(inst):
+    logo_src = _img_src("assets/icar_naarm_logo.png")
+    if logo_src:
+        crest = (
+            f'<img src="{logo_src}" alt="ICAR-NAARM logo" '
+            'style="width:118px;height:118px;border-radius:50%;object-fit:contain;'
+            'background:#fff;padding:6px;box-shadow:0 2px 12px rgba(16,16,20,.18);">'
+        )
+    else:
+        crest = (
+            '<div style="min-width:118px;height:118px;border-radius:50%;flex:0 0 118px;'
+            f"background:radial-gradient(120% 120% at 30% 20%, {RED} 0%, #7a1710 45%, {INK} 100%);"
+            "display:flex;align-items:center;justify-content:center;text-align:center;"
+            "color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;"
+            'line-height:1.35;">ICAR<br>NAARM</div>'
+        )
     st.markdown(
         f'<div class="card" style="display:flex;gap:22px;align-items:center;">'
-        '<div style="min-width:118px;height:118px;border-radius:50%;flex:0 0 118px;'
-        f"background:radial-gradient(120% 120% at 30% 20%, {RED} 0%, #7a1710 45%, {INK} 100%);"
-        "display:flex;align-items:center;justify-content:center;text-align:center;"
-        "color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;"
-        'line-height:1.35;">ICAR<br>NAARM</div>'
+        f'<div style="flex:0 0 118px;">{crest}</div>'
         f'<div><h3>{inst["full_name"]}</h3><p>{inst["blurb"]}</p>'
         f'<p style="margin-top:8px;"><b>{inst["city"]}</b> &nbsp;|&nbsp; Since {inst["established"]}</p></div></div>',
         unsafe_allow_html=True,
