@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+submissions.json
+run_log.txt
+out.txt
+err.txt
+.streamlit/secrets.toml
