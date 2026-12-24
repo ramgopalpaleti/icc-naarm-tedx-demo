@@ -45,6 +45,14 @@ allowed = {"#e62b1e", "#b91f19", "#111111", "#1a1a1a", "#3a3a3a", "#8a8a8a",
 stray = {h.lower() for h in re.findall(r"#[0-9a-fA-F]{6}\b", css)} - allowed
 check(not stray, f"no off-brand colours {sorted(stray) if stray else ''}")
 
+# 3b. The injected block cannot leak onto the page as text.
+# st.markdown ends an HTML block at a blank line unless it opens with <style>.
+frag = ui.design_system_fragment()
+check(frag.startswith("<style>"), "injected block opens with <style>")
+check("\n\n" not in frag and "\n \n" not in frag, "injected block has no blank lines")
+check("/*" not in frag, "comments stripped from injected CSS")
+check("stSidebar" in frag, "default sidebar is hidden")
+
 # 4. Helpers escape input and build valid fragments
 check("&lt;b&gt;" in ui.heading("<b>x</b>"), "heading escapes HTML")
 check('target="_blank"' in ui.button("TED", "https://ted.com"), "external button opens new tab")

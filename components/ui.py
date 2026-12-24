@@ -10,6 +10,7 @@ from __future__ import annotations
 import html
 import logging
 import os
+import re
 from functools import lru_cache
 
 import streamlit as st
@@ -33,11 +34,21 @@ def _e(text: object) -> str:
 
 # ── Loading ──────────────────────────────────────────────────────────────────
 
+def _compact(css: str) -> str:
+    """Drop comments and blank lines.
+
+    st.markdown treats a blank line as the end of an HTML block, so any
+    blank line inside the CSS would leak the rest of it onto the page.
+    """
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    return "\n".join(line.strip() for line in css.splitlines() if line.strip())
+
+
 @lru_cache(maxsize=1)
 def _read_css() -> str:
     try:
         with open(CSS_PATH, "r", encoding="utf-8") as f:
-            css = f.read()
+            css = _compact(f.read())
         log.info("design system loaded (%d bytes)", len(css))
         return css
     except OSError as exc:
@@ -45,17 +56,20 @@ def _read_css() -> str:
         return ""
 
 
-def load_design_system() -> bool:
-    """Inject fonts + design-system CSS. Returns False if the file is missing."""
+def design_system_fragment() -> str:
+    """The exact HTML injected on each page. It must start with <style>."""
     css = _read_css()
     if not css:
+        return ""
+    return f"<style>\n@import url('{FONTS_URL}');\n{css}\n</style>"
+
+
+def load_design_system() -> bool:
+    """Inject fonts + design-system CSS. Returns False if the file is missing."""
+    fragment = design_system_fragment()
+    if not fragment:
         return False
-    st.markdown(
-        f'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-        f'<link rel="stylesheet" href="{FONTS_URL}">'
-        f"<style>{css}</style>",
-        unsafe_allow_html=True,
-    )
+    st.markdown(fragment, unsafe_allow_html=True)
     return True
 
 

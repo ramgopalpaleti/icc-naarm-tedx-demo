@@ -296,6 +296,14 @@
   .ds-btn--ghost { width: auto; }
 }
 
+/* ── 9b. Navigation chrome ──────────────────────────────────────────
+   The branded top bar is the main navigation, so the default Streamlit
+   sidebar (which lists the entry file as "app") is hidden. */
+section[data-testid="stSidebar"],
+div[data-testid="stSidebarCollapsedControl"],
+button[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarNav"] { display: none !important; }
+
 /* ── 10. Reduced motion ───────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; animation-iteration-count: 1 !important; }
