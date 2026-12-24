@@ -1,7 +1,6 @@
-"""Smoke-test every page with Streamlit AppTest; print PASS/FAIL per page."""
-import glob
-import os
-
+"""Smoke-test every page."""
+import glob, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from streamlit.testing.v1 import AppTest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -18,5 +17,5 @@ for path in targets:
             print(f"FAIL {os.path.basename(path)}: {exceptions}")
         else:
             print(f"PASS {os.path.basename(path)}")
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         print(f"FAIL {os.path.basename(path)}: {exc}")
