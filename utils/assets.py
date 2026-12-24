@@ -105,5 +105,13 @@ def sample_tag(image: str) -> str:
         return ""
     who = _html.escape(f'{info.get("creator", "unknown")} · {info.get("license", "")} · {info.get("source", "")}', quote=True)
     href = _html.escape(info.get("page_url") or info.get("license_url") or "#", quote=True)
+    label, note = sample_label(info)
     return (f'<a class="sample-tag" href="{href}" target="_blank" rel="noopener" '
-            f'title="Sample photo, not from TEDx ICAR-NAARM. Credit: {who}">Sample photo</a>')
+            f'title="{_html.escape(note, quote=True)} Credit: {who}">{label}</a>')
+
+
+def sample_label(info: dict) -> tuple[str, str]:
+    """(tag text, honest note) for a stand-in photo."""
+    if info.get("kind") == "naarm":
+        return "ICAR-NAARM photo", "Photo from ICAR-NAARM's website, not from a TEDx event."
+    return "Sample photo", "Sample photo, not from TEDx ICAR-NAARM."

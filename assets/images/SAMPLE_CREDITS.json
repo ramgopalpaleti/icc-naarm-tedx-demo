@@ -12,14 +12,15 @@
   },
   "assets/images/hero/about.jpg": {
     "sample": true,
-    "title": "File:Campus WU EA DSC 1571w.jpg",
-    "creator": "P e z i",
-    "license": "CC BY-SA 3.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
-    "source": "Wikimedia Commons",
-    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Campus_WU_EA_DSC_1571w.jpg/1920px-Campus_WU_EA_DSC_1571w.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page_url": "https://commons.wikimedia.org/wiki/File:Campus_WU_EA_DSC_1571w.jpg",
-    "sha1": "6317a987c67032aa2d7e634053d81df763465fdf"
+    "kind": "naarm",
+    "title": "Director's Office, ICAR-NAARM campus",
+    "creator": "ICAR-NAARM",
+    "license": "Used with permission of ICAR-NAARM",
+    "license_url": "",
+    "source": "ICAR-NAARM website (naarm.org.in)",
+    "source_url": "https://naarm.org.in/wp-content/uploads/2020/08/14.jpg",
+    "page_url": "https://naarm.org.in/gallerypost/74th-independence-day-celebrations-at-naarm/",
+    "sha1": "f184cc98444ca0c96cdda1e9c2ba1987b6cd757a"
   },
   "assets/images/events/edition01.jpg": {
     "sample": true,
@@ -56,14 +57,15 @@
   },
   "assets/images/about/campus.jpg": {
     "sample": true,
-    "title": "File:Two farmers driving a tractor towing a raft loaded with green rice sheaves in a paddy field of Vang Vieng Laos.jpg",
-    "creator": "Basile Morin",
-    "license": "CC BY-SA 4.0",
-    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
-    "source": "Wikimedia Commons",
-    "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Two_farmers_driving_a_tractor_towing_a_raft_loaded_with_green_rice_sheaves_in_a_paddy_field_of_Vang_Vieng_Laos.jpg/1920px-Two_farmers_driving_a_tractor_towing_a_raft_loaded_with_green_rice_sheaves_in_a_paddy_field_of_Vang_Vieng_Laos.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "page_url": "https://commons.wikimedia.org/wiki/File:Two_farmers_driving_a_tractor_towing_a_raft_loaded_with_green_rice_sheaves_in_a_paddy_field_of_Vang_Vieng_Laos.jpg",
-    "sha1": "65282a907e877976770ab1af8207b0d1924917be"
+    "kind": "naarm",
+    "title": "ICAR-NAARM 45th Foundation Day, 1 September 2020",
+    "creator": "ICAR-NAARM",
+    "license": "Used with permission of ICAR-NAARM",
+    "license_url": "",
+    "source": "ICAR-NAARM website (naarm.org.in)",
+    "source_url": "https://naarm.org.in/wp-content/uploads/2020/09/2-min.jpg",
+    "page_url": "https://naarm.org.in/gallerypost/icar-naarm-45th-foundation-day-programme-on-september-1-2020/",
+    "sha1": "b15cbcd449f8709b244cdac54671bbda8aa695b6"
   },
   "assets/images/gallery/stage.jpg": {
     "sample": true,
@@ -119,5 +121,17 @@
     "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Kathak_dance_performance_at_the_Khajuraho_Dance_Festival_2026_149.jpg/1920px-Kathak_dance_performance_at_the_Khajuraho_Dance_Festival_2026_149.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "page_url": "https://commons.wikimedia.org/wiki/File:Kathak_dance_performance_at_the_Khajuraho_Dance_Festival_2026_149.jpg",
     "sha1": "d7d181a4bec8bcdb0a299d0ba67e6a23f61103ce"
+  },
+  "assets/images/gallery/highlights.jpg": {
+    "sample": true,
+    "kind": "naarm",
+    "title": "Programme at ICAR-NAARM, 2026",
+    "creator": "ICAR-NAARM",
+    "license": "Used with permission of ICAR-NAARM",
+    "license_url": "",
+    "source": "ICAR-NAARM website (naarm.org.in)",
+    "source_url": "https://naarm.org.in/wp-content/uploads/2026/09/DSC_0872.jpg",
+    "page_url": "https://naarm.org.in/gallery/",
+    "sha1": "8a56527c87c9a15ca7dd31815160ba184ba8453b"
   }
 }

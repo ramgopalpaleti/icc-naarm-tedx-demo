@@ -7,6 +7,7 @@ import urllib.error
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+import _fresh  # noqa: E402,F401  load the reload guard first, so it cannot drop our patches later
 
 from streamlit.testing.v1 import AppTest  # noqa: E402
 

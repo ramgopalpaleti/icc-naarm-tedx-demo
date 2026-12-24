@@ -15,7 +15,7 @@ import streamlit as st
 from components.footer import render_footer
 from components.navbar import render_navbar
 from components.ui import load_css, page_button, show
-from utils.assets import img_src, sample_credit, sample_tag
+from utils.assets import img_src, sample_credit, sample_label, sample_tag
 from utils.data_loader import load_data
 
 log = logging.getLogger("tedx.gallery")
@@ -106,7 +106,7 @@ def _lightbox(items_by_id: dict) -> None:
         credit = sample_credit(item["image"])
         credit_html = ""
         if credit:
-            credit_html = (f'<p class="lb-sub">Sample photo, not from TEDx ICAR-NAARM — '
+            credit_html = (f'<p class="lb-sub">{_e(sample_label(credit)[1].rstrip("."))} — '
                            f'{_e(credit.get("creator"))} · {_e(credit.get("license"))} · '
                            f'<a href="{_e(credit.get("page_url"))}" target="_blank" rel="noopener">'
                            f'{_e(credit.get("source"))} ↗</a></p>')

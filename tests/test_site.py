@@ -14,6 +14,7 @@ import tomllib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+import _fresh  # noqa: E402,F401  load the reload guard first, so it cannot drop our patches later
 
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
@@ -121,7 +122,7 @@ for folder in ["app_pages", "components", "utils", "pages", "."]:
             src = open(os.path.join(ROOT, folder, f), encoding="utf-8").read()
             for a, b in re.findall(r"^\s*(?:import\s+([A-Za-z_]\w*)|from\s+([A-Za-z_]\w*)[\w.]*\s+import\b)", src, re.M):
                 imports.add(a or b)
-third = imports - set(sys.stdlib_module_names) - {"streamlit", "app_pages", "components", "utils", "__future__"}
+third = imports - set(sys.stdlib_module_names) - {"streamlit", "app_pages", "components", "utils", "_fresh", "__future__"}
 check(not third, f"app code imports nothing outside stdlib + streamlit {sorted(third)}")
 
 hooks = subprocess.run([sys.executable, os.path.join(ROOT, "tools", "check_css_hooks.py")],
