@@ -115,6 +115,14 @@
   .photo-frame.frame-left::before { left: -8px; bottom: -8px; }
   .photo-frame.frame-right::before { right: -8px; bottom: -8px; }
 }
+@media (max-width: 640px) {
+  .st-key-sec_hero { padding-top: var(--sp-7) !important; padding-bottom: var(--sp-6) !important; }
+  .pg-title { max-width: none; }
+  .chapter b { font-size: var(--fs-h3); }
+  .photo-frame::before { display: none; }
+  .vm { padding: var(--sp-5); }
+}
 @media (max-width: 425px) {
   .ev-meta { grid-template-columns: 1fr; }
+  .sched li { grid-template-columns: 1fr; gap: var(--sp-1); }
 }

@@ -169,6 +169,13 @@
   .about-photo::before { left: -8px; bottom: -8px; }
   .event-details { grid-template-columns: 1fr; }
 }
+@media (max-width: 640px) {
+  .st-key-home_hero { min-height: 0; padding-top: var(--sp-8) !important; padding-bottom: var(--sp-6) !important; }
+  .hero-title { max-width: none; }
+  .hero-meta { gap: var(--sp-4); }
+  .hero-meta div { flex: 1 1 40%; }
+  .about-photo::before { display: none; }
+}
 @media (max-width: 425px) {
   .mosaic { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-rows: 220px; }
   .mosaic .tile:first-child, .mosaic .tile:nth-child(4) { grid-column: auto; }

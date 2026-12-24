@@ -440,11 +440,18 @@ button[data-testid="stSidebarCollapseButton"],
 .st-key-tedx_cta_m { margin-top: var(--sp-3); }
 .st-key-tedx_cta_m [data-testid="stPageLink"] a { justify-content: center; }
 
-@media (max-width: 1024px) {
+/* Laptops: everything still fits on one row once the college line goes and links tighten */
+@media (max-width: 1366px) {
+  .bm-sub { display: none; }
+  .st-key-tedx_links [data-testid="stPageLink"] a { padding: var(--sp-2) 6px !important; }
+  .st-key-tedx_links [data-testid="stPageLink"] a::after { left: 6px; right: 6px; }
+  .st-key-tedx_cta [data-testid="stPageLink"] a { padding: 10px var(--sp-4) !important; }
+}
+/* Small laptops, tablets, phones: Menu button replaces the link row */
+@media (max-width: 1180px) {
   .st-key-tedx_links, .st-key-tedx_cta { display: none !important; }
   .st-key-tedx_burger { display: block !important; }
   .st-key-tedx_header { min-height: 64px; padding-top: var(--sp-2) !important; padding-bottom: var(--sp-2) !important; }
-  .bm-sub { display: none; }
   .bm-logo { width: 40px; height: 40px; }
   .bm-rule { height: 30px; }
 }
@@ -537,6 +544,49 @@ button[data-testid="stSidebarCollapseButton"],
 }
 .sample-tag:hover { background: var(--tedx-red); }
 .sample-tag.top { top: var(--sp-3); bottom: auto; }
+
+/* ── 9g. Responsive layout for every page ─────────────────────────────
+   Screens: desktop >1280 · laptop 1025-1280 · tablet 641-1024 · phone <=640.
+   Column rows = Streamlit st.columns rows (stHorizontalBlock holding stColumn). */
+img, svg, video, iframe { max-width: 100%; }
+.stApp h1, .stApp h2, .stApp h3, .stApp p { overflow-wrap: break-word; }
+
+/* Button rows and filter rows made with horizontal containers wrap instead of overflowing.
+   The header keeps one line on purpose. */
+[data-testid="stHorizontalBlock"]:not(:has(> [data-testid="stColumn"])) { flex-wrap: wrap; }
+.st-key-tedx_header, .st-key-tedx_right, .st-key-tedx_brand { flex-wrap: nowrap !important; }
+[data-testid="stButtonGroup"], [data-testid="stButtonGroup"] > div { flex-wrap: wrap !important; row-gap: var(--sp-2); }
+
+/* Tablets: grids of 3-5 columns become 2 per row; the footer brand spans the full row */
+@media (max-width: 1024px) {
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3)) { flex-wrap: wrap !important; row-gap: var(--sp-5); }
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]:nth-child(3)) > [data-testid="stColumn"] {
+    flex: 1 1 calc(50% - var(--sp-5)) !important; min-width: calc(50% - var(--sp-5)) !important;
+  }
+  .st-key-site_footer [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child {
+    flex-basis: 100% !important; min-width: 100% !important;
+  }
+}
+
+/* Phones: every column row stacks into one column */
+@media (max-width: 640px) {
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]) { flex-wrap: wrap !important; row-gap: var(--sp-4); }
+  [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"]) > [data-testid="stColumn"] {
+    flex: 1 1 100% !important; min-width: 100% !important; width: 100% !important;
+  }
+  /* the footer keeps its link lists two per row: short lists, less scrolling */
+  .st-key-site_footer [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:not(:first-child) {
+    flex: 1 1 calc(50% - var(--sp-4)) !important; min-width: calc(50% - var(--sp-4)) !important;
+  }
+  .stApp div[data-testid="stButton"] > button, .stApp div[data-testid="stFormSubmitButton"] > button { width: 100%; }
+  div[role="dialog"] { width: 100vw !important; max-width: 100vw !important; margin: 0 !important; }
+}
+
+/* Small phones (375-425px): tighter page edges */
+@media (max-width: 425px) {
+  :root { --gutter: 14px; --section-y: var(--sp-6); }
+  .ds-h2 { font-size: 1.625rem; }
+}
 
 /* ── 10. Reduced motion ───────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
