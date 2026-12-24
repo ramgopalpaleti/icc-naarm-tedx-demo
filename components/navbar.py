@@ -60,8 +60,7 @@ def render_navbar(active: str = "Home") -> None:
     _active_style(active)
     logo = logo_src()
 
-    with st.container(key="tedx_header", horizontal=True, horizontal_alignment="distribute",
-                      vertical_alignment="center", gap="medium"):
+    with st.container(key="tedx_header", horizontal=True, vertical_alignment="center", gap="medium"):
         # Brand: college logo | TEDx wordmark. The whole block is one real link to Home:
         # the wordmark is drawn in HTML and the st.page_link sits invisibly on top of it.
         with st.container(key="tedx_brand", width="content"):
@@ -78,20 +77,19 @@ def render_navbar(active: str = "Home") -> None:
             )
             st.page_link("app.py", label="TEDx ICAR-NAARM")
 
-        # Right side: desktop links, CTA, mobile menu
-        with st.container(key="tedx_right", horizontal=True, horizontal_alignment="right",
-                          vertical_alignment="center", gap="small", width="content"):
-            with st.container(key="tedx_links", horizontal=True, vertical_alignment="center",
-                              gap="small", width="content"):
+        # One row: [brand] [links spread across the middle] [CTA] [mobile menu]
+        with st.container(key="tedx_links", horizontal=True, horizontal_alignment="distribute",
+                          vertical_alignment="center", gap=None):
+            for label, page, slug in NAV_ITEMS:
+                _link(label, page, f"navd_{slug}")
+
+        with st.container(key="tedx_cta", width="content"):
+            st.page_link(CTA_PAGE, label=CTA_LABEL)
+
+        # Mobile/tablet menu (shown only below 1180px by CSS)
+        with st.container(key="tedx_burger", width="content"):
+            with st.popover("☰  Menu", help="Open menu"):
                 for label, page, slug in NAV_ITEMS:
-                    _link(label, page, f"navd_{slug}")
-
-            with st.container(key="tedx_cta", width="content"):
-                st.page_link(CTA_PAGE, label=CTA_LABEL)
-
-            with st.container(key="tedx_burger", width="content"):
-                with st.popover("☰  Menu", help="Open menu"):
-                    for label, page, slug in NAV_ITEMS:
-                        _link(label, page, f"navm_{slug}")
-                    with st.container(key="tedx_cta_m"):
-                        st.page_link(CTA_PAGE, label=CTA_LABEL)
+                    _link(label, page, f"navm_{slug}")
+                with st.container(key="tedx_cta_m"):
+                    st.page_link(CTA_PAGE, label=CTA_LABEL)

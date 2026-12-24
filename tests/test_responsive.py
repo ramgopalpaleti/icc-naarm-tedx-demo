@@ -44,12 +44,15 @@ for q in ["max-width: 1366px", "max-width: 1280px", "max-width: 1180px", "max-wi
     check(f"@media ({q})" in ds, f"design system has rules for {q}")
 
 # Header: one row on laptops, Menu button below 1180px
-check(".bm-sub { display: none; }" in block(ds, "max-width: 1366px"), "laptops: college line hidden so the header fits")
+check(".bm-sub { display: none; }" in block(ds, "max-width: 1599px"), "below 1600px: college line hidden so the header fits")
+check("flex: 1 1 auto !important" in ds and "justify-content: space-evenly !important" in ds,
+      "desktop links fill the middle of the header, evenly spaced")
+check("font-size: 1rem !important; font-weight: var(--fw-semi)" in ds, "desktop link text is 16px")
 b1180 = block(ds, "max-width: 1180px")
 check(".st-key-tedx_links, .st-key-tedx_cta { display: none !important; }" in b1180, "<=1180px: link row hidden")
 check(".st-key-tedx_burger { display: block !important; }" in b1180, "<=1180px: Menu button shown")
-check(".st-key-tedx_header, .st-key-tedx_right, .st-key-tedx_brand { flex-wrap: nowrap !important; }" in ds,
-      "header never wraps onto two lines")
+check('.st-key-tedx_header > [data-testid="stHorizontalBlock"]' in ds and "flex-wrap: nowrap !important" in ds,
+      "header row (and the flex row inside it) never wraps onto two lines")
 
 # Grids
 check("min-width: calc(50% - var(--sp-5))" in block(ds, "max-width: 1024px"), "tablets: 3+ column grids become 2 per row")
