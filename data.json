@@ -36,75 +36,38 @@
   "team": [
     {
       "group": "Organising Committee",
-      "members": [
-        {
-          "name": "Member One",
-          "role": "Lead",
-          "intro": "Curates the overall direction of the event.",
-          "image": ""
-        },
-        {
-          "name": "Member Two",
-          "role": "Co-lead",
-          "intro": "Handles partnerships and approvals.",
-          "image": ""
-        }
-      ]
+      "description": "Leads the licence, direction and overall delivery of the event.",
+      "members": []
+    },
+    {
+      "group": "Core Team",
+      "description": "Coordinates the teams and keeps every part of the edition moving.",
+      "members": []
     },
     {
       "group": "Curation and Speaker Relations",
-      "members": [
-        {
-          "name": "Member Three",
-          "role": "Curator",
-          "intro": "Finds and coaches speakers.",
-          "image": ""
-        }
-      ]
+      "description": "Finds, selects and coaches the speakers and their talks.",
+      "members": []
     },
     {
       "group": "Design and Media",
-      "members": [
-        {
-          "name": "Member Four",
-          "role": "Designer",
-          "intro": "Owns visuals and the stage look.",
-          "image": ""
-        }
-      ]
+      "description": "Creates the visual identity, stage design, photography and video.",
+      "members": []
     },
     {
       "group": "Marketing and Outreach",
-      "members": [
-        {
-          "name": "Member Five",
-          "role": "Outreach Lead",
-          "intro": "Runs campaigns and social channels.",
-          "image": ""
-        }
-      ]
+      "description": "Shares the event with the campus and the wider community.",
+      "members": []
     },
     {
       "group": "Operations and Logistics",
-      "members": [
-        {
-          "name": "Member Six",
-          "role": "Ops Lead",
-          "intro": "Venue, permits and event-day flow.",
-          "image": ""
-        }
-      ]
+      "description": "Runs the venue, schedule, permissions and event-day flow.",
+      "members": []
     },
     {
       "group": "Volunteers",
-      "members": [
-        {
-          "name": "Volunteer Team",
-          "role": "Support",
-          "intro": "Makes the event day happen.",
-          "image": ""
-        }
-      ]
+      "description": "The many hands that make the day run smoothly.",
+      "members": []
     }
   ],
   "gallery": [

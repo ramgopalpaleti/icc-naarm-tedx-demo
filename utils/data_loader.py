@@ -176,10 +176,11 @@ def _validate_lists(data: dict) -> None:
             log.warning("team[%d] is not a dict — skipped", gi)
             continue
         group.setdefault("group", "Team")
+        group.setdefault("description", "")
         members = group.get("members") if isinstance(group.get("members"), list) else []
         group["members"] = _filter_items(members, ("name",), f"team[{gi}].members")
         for m in group["members"]:
-            m.setdefault("role", "")
+            m.setdefault("role", m.get("position", ""))
             m.setdefault("intro", "")
             m.setdefault("image", "")
         groups.append(group)

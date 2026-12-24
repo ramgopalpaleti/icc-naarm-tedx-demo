@@ -202,6 +202,7 @@
 .ds-ratio--1x1  { aspect-ratio: 1 / 1; }
 .ds-ratio--4x3  { aspect-ratio: 4 / 3; }
 .ds-ratio--3x4  { aspect-ratio: 3 / 4; }
+.ds-ratio--4x5  { aspect-ratio: 4 / 5; }   /* portraits: speakers and team */
 .ds-ratio--16x9 { aspect-ratio: 16 / 9; }
 .ds-ratio--21x9 { aspect-ratio: 21 / 9; }
 .ds-hover-zoom:hover > img { transform: scale(1.04); }

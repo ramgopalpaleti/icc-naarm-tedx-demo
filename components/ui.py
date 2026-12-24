@@ -158,7 +158,7 @@ def link(label: str, href: str) -> str:
 
 # ── Images ───────────────────────────────────────────────────────────────────
 
-_RATIOS = {"1x1", "4x3", "3x4", "16x9", "21x9"}
+_RATIOS = {"1x1", "4x3", "3x4", "4x5", "16x9", "21x9"}
 
 
 def image(src: str, alt: str, ratio: str = "4x3", mono: bool = False,
