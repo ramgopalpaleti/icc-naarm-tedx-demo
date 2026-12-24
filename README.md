@@ -31,6 +31,35 @@ Notes for the cloud deploy:
   on Community Cloud they reset on each redeploy. Swap in Formspree or a
   Google Form link before using them to collect real entries.
 
+## Posters and photos: where they live
+
+Keep every image inside the repo, in `assets/`:
+
+| Folder | Contents | Naming |
+|---|---|---|
+| `assets/posters/` | Edition posters (portrait) | `edition01.jpg` |
+| `assets/speakers/` | Speaker photos (square) | `firstname-lastname.jpg` |
+| `assets/team/` | Team photos (square) | `firstname-lastname.jpg` |
+| `assets/gallery/` | Event photos (4:3 crop works best) | any name |
+
+Rules: JPEG or WebP, under ~300-500 KB each, web-sized exports (about
+1200 px on the long edge). Reference each file in the matching `image`
+field of `data.json` (for example `assets/posters/edition01.jpg`). Every
+push to GitHub redeploys the site with the new images automatically.
+
+## Hosting details
+
+- Platform: Streamlit Community Cloud, free tier.
+- Public link: `https://<app-name>.streamlit.app` (HTTPS included).
+- The repo `ramgopalpaleti/icc-naarm-tedx-demo` is the deploy source;
+  branch `main`, main file `app.py`.
+- Idle apps sleep after a stretch of no visits; opening the link wakes
+  the app in a few seconds. A weekly visit keeps it warm.
+- Community Cloud does not support custom domains. For a branded URL
+  later, buy a domain (about ₹1,000/year) and move the site to Vercel or
+  Netlify as a static export, or point the domain at the new host.
+- Running cost of this setup: ₹0 per month.
+
 ## Customise (all content lives in one file)
 
 Everything shown on the pages comes from `data.json`:

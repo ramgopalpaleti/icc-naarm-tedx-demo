@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
 
-from tedx_common import boot, hero, section_title, footer, load_data
+from tedx_common import boot, hero, section_title, poster, timeline, footer, load_data
 
 boot("Events")
 data = load_data()
@@ -15,7 +15,7 @@ edition = data["edition"]
 hero("EVENTS", edition["theme"], f"Edition {edition['number']} | {edition['date']} | {edition['venue']}")
 
 section_title("Current Edition")
-left, right = st.columns([2, 3])
+left, mid, right = st.columns([3, 3, 2])
 with left:
     st.markdown(edition["description"])
     st.markdown("**Registration**")
@@ -23,15 +23,15 @@ with left:
         st.link_button("Register Now", edition["registration_url"])
     else:
         st.info("Registration details will be published here. Write to us to be notified.")
+with mid:
+    st.markdown("**Event schedule**")
+    timeline(edition["schedule"])
+with right:
+    poster(edition.get("poster", ""), "Edition poster")
     st.markdown("**Venue**")
     st.markdown(
         f'[Open in Google Maps](https://www.google.com/maps/search/'
         + edition["venue"].replace(" ", "+") + ')'
-    )
-with right:
-    st.markdown("**Event schedule**")
-    st.table(
-        [{"Time": row["time"], "Programme": row["item"]} for row in edition["schedule"]]
     )
 
 section_title("Past Editions", "The archive grows with every edition.")

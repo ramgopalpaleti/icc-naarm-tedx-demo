@@ -15,6 +15,7 @@
   },
   "edition": {
     "number": "01",
+    "poster": "assets/posters/edition01.jpg",
     "theme": "Ideas That Grow",
     "year": "2027",
     "date": "To be announced",
@@ -112,6 +113,12 @@
     "Encourage curiosity, critical thinking and dialogue.",
     "Connect individuals through shared experiences and meaningful conversations.",
     "Create opportunities to discover ideas that challenge existing perspectives."
+  ],
+  "stats": [
+    {"label": "Speakers", "value": "03"},
+    {"label": "Edition", "value": "01"},
+    {"label": "Talk Hours", "value": "4"},
+    {"label": "Ideas", "value": "\u221e"}
   ],
   "disclaimer": "This TEDx event is operated under license from TED."
 }

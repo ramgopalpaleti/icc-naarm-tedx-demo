@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
 
-from tedx_common import boot, hero, section_title, footer, load_data
+from tedx_common import boot, hero, section_title, tile, footer, load_data
 
 boot("Gallery")
 data = load_data()
@@ -25,14 +25,7 @@ shown = (
 cols = st.columns(3)
 for idx, item in enumerate(shown):
     with cols[idx % 3]:
-        if item.get("image"):
-            st.image(item["image"], caption=item["title"])
-        else:
-            st.markdown(
-                f'<div class="photo-tile"><b>{item["category"]}</b><br>'
-                f'{item["title"]}<br>photo placeholder</div>',
-                unsafe_allow_html=True,
-            )
+        tile(item["title"], item["category"], item.get("image", ""))
 
 section_title("Videos")
 st.caption("Event films and published talks will be embedded here as they release.")
