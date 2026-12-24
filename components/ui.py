@@ -64,12 +64,21 @@ def design_system_fragment() -> str:
     return f"<style>\n@import url('{FONTS_URL}');\n{css}\n</style>"
 
 
+def inject_style(style_html: str) -> None:
+    """Add a <style>…</style> block without taking any space on the page.
+
+    st.html with style-only content goes to Streamlit's hidden event container
+    (Streamlit >= 1.39), so it never leaves a blank gap like st.markdown does.
+    """
+    st.html(style_html)
+
+
 def load_design_system() -> bool:
     """Inject fonts + design-system CSS. Returns False if the file is missing."""
     fragment = design_system_fragment()
     if not fragment:
         return False
-    st.markdown(fragment, unsafe_allow_html=True)
+    inject_style(fragment)
     return True
 
 
@@ -88,7 +97,7 @@ def load_css(name: str) -> bool:
     """Inject a page stylesheet from assets/css/ (same safe format as the system)."""
     css = _read_extra_css(name)
     if css:
-        st.markdown(f"<style>\n{css}\n</style>", unsafe_allow_html=True)
+        inject_style(f"<style>\n{css}\n</style>")
     return bool(css)
 
 

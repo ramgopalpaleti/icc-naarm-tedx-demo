@@ -57,7 +57,14 @@ check('.st-key-tedx_header > [data-testid="stHorizontalBlock"]' in ds and "flex-
 phone = block(ds, "max-width: 640px")
 check("margin-left: auto !important" in phone and ".st-key-tedx_brand { flex: 0 1 auto !important; min-width: 0;" in phone,
       "phones: Menu pinned right, brand may shrink, so the Menu stays on screen")
-check("style:only-child" in ds, "style-only blocks take no space (no blank strip above the header)")
+ui_src = open(os.path.join(ROOT, "components", "ui.py"), encoding="utf-8").read()
+py_src = "".join(open(p, encoding="utf-8").read() for p in glob.glob(os.path.join(ROOT, "app_pages", "*.py"))
+                 + glob.glob(os.path.join(ROOT, "components", "*.py")))
+check("st.html(style_html)" in ui_src and not re.search(r'st\.markdown\(\s*f?"<style>', py_src),
+      "style blocks go through st.html, which takes no space (no blank strip above the header)")
+check("position: absolute !important; right: max(14px" in ds, "<=1180px: Menu button pinned to the header's right edge")
+check('[data-testid="stPopoverBody"]:has([class*="st-key-navm_"])' in ds and "calc(100vw - 24px)" in ds,
+      "open menu fits the screen width, scrolls if tall, Get Involved stays visible")
 check(".st-key-home_hero .sample-tag.top { top: auto;" in css["home.css"], "hero sample tag never covers the text")
 check("letter-spacing: .1em" in block(css["home.css"], "max-width: 640px"), "phones: hero eyebrow fits (tighter spacing)")
 for name in ["home.css", "inner.css"]:

@@ -15,6 +15,7 @@ import logging
 
 import streamlit as st
 
+from components.ui import inject_style
 from utils.assets import logo_src
 
 log = logging.getLogger("tedx.navbar")
@@ -40,14 +41,13 @@ def _active_style(active: str) -> None:
     if not slug:
         log.warning("render_navbar: unknown active page %r", active)
         return
-    st.markdown(
+    inject_style(
         "<style>"
         f".st-key-navd_{slug} a{{color:var(--tedx-black)!important;}}"
         f".st-key-navd_{slug} a::after{{transform:scaleX(1)!important;}}"
         f".st-key-navm_{slug} a{{color:var(--tedx-black)!important;"
         "border-left-color:var(--tedx-red)!important;background:var(--tedx-grey-100)!important;}"
-        "</style>",
-        unsafe_allow_html=True,
+        "</style>"
     )
 
 

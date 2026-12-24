@@ -15,7 +15,7 @@ import streamlit as st
 
 from components.footer import render_footer
 from components.navbar import render_navbar
-from components.ui import load_css, page_button, show
+from components.ui import inject_style, load_css, page_button, show
 from utils.assets import img_src, logo_src, sample_tag
 from utils.data_loader import load_data
 
@@ -67,8 +67,7 @@ def _head(eyebrow: str, title: str, lead: str = "") -> str:
 def _hero(site: dict, edition: dict) -> None:
     hero_url = img_src(site.get("hero_image", ""))
     if hero_url:
-        st.markdown(f"<style>.st-key-home_hero{{--hero-img:url('{hero_url}');}}</style>",
-                    unsafe_allow_html=True)
+        inject_style(f"<style>.st-key-home_hero{{--hero-img:url('{hero_url}');}}</style>")
     else:
         log.info("home: no hero photo at %s, using stage lighting", site.get("hero_image"))
 

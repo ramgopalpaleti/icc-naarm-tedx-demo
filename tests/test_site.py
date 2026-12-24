@@ -52,12 +52,13 @@ def visit_all():
 # ── 1. Every page: one header, one footer, one stylesheet, no leaking HTML ───
 for name, at in visit_all():
     md = [m.value or "" for m in at.markdown]
+    styles = [e.proto.body for e in at.get("html")]  # style-only blocks go through st.html
     html = "".join(md)
     labels = [el.proto.label for el in at.get("page_link")]
     check(not at.exception, f"{name}: no runtime errors {[str(e.value)[:80] for e in at.exception]}")
     check(labels.count("TEDx ICAR-NAARM") == 1, f"{name}: header rendered once")
     check(html.count('class="ft-bottom"') == 1, f"{name}: footer rendered once")
-    check(sum("--tedx-red:" in m for m in md) == 1, f"{name}: design system injected once")
+    check(sum("--tedx-red:" in m for m in md + styles) == 1, f"{name}: design system injected once")
     leaks = [m[:60] for m in md if m.lstrip().startswith("<") and re.search(r"\n\s*\n", m)]
     check(not leaks, f"{name}: no HTML block with blank lines (would show as text) {leaks}")
     check("stSidebar" not in "".join(str(e.value) for e in at.exception), f"{name}: sidebar not used")

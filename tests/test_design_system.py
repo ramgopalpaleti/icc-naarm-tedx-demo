@@ -68,7 +68,7 @@ for path in pages:
     if path != "app.py":
         at.switch_page(path)
     at.run()
-    loaded = any(ui.CSS_MARKER in (m.value or "") for m in at.markdown)
+    loaded = any(ui.CSS_MARKER in (m.value or "") for m in at.markdown) or any(ui.CSS_MARKER in e.proto.body for e in at.get("html"))
     errors = [str(e.value) for e in at.exception]
     check(loaded and not errors, f"{os.path.basename(path)} loads design system{' ' + str(errors) if errors else ''}")
 

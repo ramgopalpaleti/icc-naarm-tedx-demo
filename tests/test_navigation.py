@@ -56,7 +56,7 @@ for label, page, slug in NAV_ITEMS:
     check(labels.count(CTA_LABEL) >= 2, f"{label}: Get Involved button in both menus")
     check(any(lab == "TEDx ICAR-NAARM" for lab in labels), f"{label}: logo link to Home")
 
-    active_css = "".join(m.value or "" for m in at.markdown)
+    active_css = "".join(m.value or "" for m in at.markdown) + "".join(e.proto.body for e in at.get("html"))
     check(f".st-key-navd_{slug} a::after" in active_css, f"{label}: active indicator on {label}")
 
 # 3. Links point at the right route (Streamlit URL path: "" for Home, "About" for pages/1_About.py)
