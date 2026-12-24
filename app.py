@@ -3,7 +3,7 @@ import streamlit as st
 
 from tedx_common import (
     boot, hero, ticker, stat_row, section_title, person_card, poster, tile,
-    footer, load_data,
+    campus_card, footer, load_data,
 )
 
 boot("Home")
@@ -17,7 +17,7 @@ hero(
     site["welcome"],
 )
 
-ticker([edition["theme"], "Ideas Worth Spreading", site["name"], edition["venue"]])
+ticker([edition["theme"], "Ideas Worth Spreading", "ICAR-NAARM, Hyderabad", site["name"]])
 
 stat_row([(s["label"], s["value"]) for s in data["stats"]])
 
@@ -25,6 +25,11 @@ stat_row([(s["label"], s["value"]) for s in data["stats"]])
 section_title("About the Platform")
 st.markdown(site["about_short"])
 st.markdown("[Discover Our Story →](/About)")
+
+# The host campus
+section_title("Rooted at ICAR-NAARM", "The academy that hosts the platform.")
+campus_card(data["institution"])
+st.link_button("Visit the academy website", data["institution"]["url"])
 
 # Section 3: Featured event
 section_title("Explore Our Latest Edition")

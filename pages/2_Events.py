@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
 
-from tedx_common import boot, hero, section_title, poster, timeline, footer, load_data
+from tedx_common import boot, hero, section_title, poster, timeline, map_embed, footer, load_data
 
 boot("Events")
 data = load_data()
@@ -33,6 +33,7 @@ with right:
         f'[Open in Google Maps](https://www.google.com/maps/search/'
         + edition["venue"].replace(" ", "+") + ')'
     )
+    map_embed(data["institution"]["full_name"] + " " + edition["venue"], height=240)
 
 section_title("Past Editions", "The archive grows with every edition.")
 if data["past_editions"]:

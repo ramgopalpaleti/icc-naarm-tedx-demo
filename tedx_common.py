@@ -240,6 +240,30 @@ def link_card(title, desc, url):
     st.markdown(f"🔗 [Explore]({url})")
 
 
+def campus_card(inst):
+    st.markdown(
+        f'<div class="card" style="display:flex;gap:22px;align-items:center;">'
+        '<div style="min-width:118px;height:118px;border-radius:50%;flex:0 0 118px;'
+        f"background:radial-gradient(120% 120% at 30% 20%, {RED} 0%, #7a1710 45%, {INK} 100%);"
+        "display:flex;align-items:center;justify-content:center;text-align:center;"
+        "color:#fff;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;"
+        'line-height:1.35;">ICAR<br>NAARM</div>'
+        f'<div><h3>{inst["full_name"]}</h3><p>{inst["blurb"]}</p>'
+        f'<p style="margin-top:8px;"><b>{inst["city"]}</b> &nbsp;|&nbsp; Since {inst["established"]}</p></div></div>',
+        unsafe_allow_html=True,
+    )
+
+
+def map_embed(query, height=280):
+    q = query.replace(" ", "+")
+    st.markdown(
+        f'<iframe src="https://maps.google.com/maps?q={q}&output=embed" '
+        f'style="width:100%;height:{height}px;border:0;border-radius:16px;" '
+        'loading="lazy" title="Venue map"></iframe>',
+        unsafe_allow_html=True,
+    )
+
+
 def timeline(rows):
     items = "".join(f"<li><b>{r['time']}</b><span>{r['item']}</span></li>" for r in rows)
     st.markdown(f'<ul class="timeline">{items}</ul>', unsafe_allow_html=True)

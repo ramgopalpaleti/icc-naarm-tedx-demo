@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
 
-from tedx_common import boot, hero, section_title, footer, load_data
+from tedx_common import boot, hero, section_title, campus_card, footer, load_data
 
 boot("About")
 data = load_data()
@@ -27,5 +27,8 @@ st.markdown(data["about_local"])
 st.markdown("**Our objectives**")
 for obj in data["objectives"]:
     st.markdown(f"- {obj}")
+
+section_title("Rooted at ICAR-NAARM")
+campus_card(data["institution"])
 
 footer(data)

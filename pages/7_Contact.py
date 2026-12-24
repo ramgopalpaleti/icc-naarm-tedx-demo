@@ -6,7 +6,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import streamlit as st
 
-from tedx_common import boot, hero, section_title, footer, load_data, save_submission
+from tedx_common import (
+    boot, hero, section_title, campus_card, map_embed, footer, load_data, save_submission,
+)
 
 boot("Contact")
 data = load_data()
@@ -74,9 +76,7 @@ with tabs[3]:
             st.success("Message recorded. We usually reply within a few days.")
 
 section_title("Event Location")
-st.markdown(
-    f"[Open {site['maps_query']} in Google Maps]"
-    f"(https://www.google.com/maps/search/{site['maps_query'].replace(' ', '+')})"
-)
+campus_card(data["institution"])
+map_embed(site["maps_query"])
 
 footer(data)
